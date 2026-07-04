@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FolderIntro from "./components/FolderIntro";
 import Reveal from "./components/Reveal";
 import {
   BrowserFrame,
@@ -126,6 +127,8 @@ function SectionHeader({ index, label }: { index: string; label: string }) {
 export default function Home() {
   return (
     <main className="flex-1">
+      <FolderIntro />
+
       {/* Nav */}
       <header className="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-ink/10">
         <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
