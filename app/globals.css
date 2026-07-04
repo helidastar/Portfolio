@@ -52,17 +52,13 @@ html {
   animation: marquee 28s linear infinite;
 }
 
-/* Layered "misregistration" print effect for the hero name */
+/* Offset print effect for the hero name — crisp ink with a rose drop */
 .hero-name {
-  text-shadow:
-    3px 3px 0 var(--color-rose),
-    -3px -3px 0 var(--color-blush);
+  text-shadow: 4px 4px 0 var(--color-rose);
 }
 
 @media (min-width: 768px) {
   .hero-name {
-    text-shadow:
-      5px 5px 0 var(--color-rose),
-      -5px -5px 0 var(--color-blush);
+    text-shadow: 6px 6px 0 var(--color-rose);
   }
 }
