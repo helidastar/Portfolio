@@ -153,16 +153,15 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36 md:pb-28">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-              UI/UX Design · Front-End Development · Computer Engineering
+              UI/UX Design · Front-End Development · Computer Engineering ·
+              Hardware Prototyping
             </p>
           </Reveal>
           <Reveal delay={100}>
             <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
-              Design that looks
+              Hello, <span className="italic text-rose">I&apos;m</span>
               <br />
-              beautiful <span className="italic text-rose">and</span>
-              <br />
-              <span className="hero-name text-cream">means business.</span>
+              <span className="hero-name text-cream">Cha!</span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
