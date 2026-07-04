@@ -179,9 +179,15 @@ export default function Home() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  I&apos;m{" "}
-                  <strong className="text-ink">Charity</strong> — a
-                  Computer Engineering student with a passion for UI/UX design, fullstack development, and hardware prototyping. I love building intuitive digital experiences and exploring the intersection of design and technology.
+                  Hi there! Welcome to my sleek, editorial corner of the
+                  internet&hellip; well, at least that&apos;s what I was going
+                  for. I&apos;m <strong className="text-ink">Charity</strong>
+                  {" — "}a Computer Engineering student passionate about UI/UX
+                  design,
+                  fullstack development, and hardware prototyping. I believe a
+                  tool is only as sharp as its wielder, so I&apos;m committed
+                  to honing my skills and building things that actually help
+                  people.
                 </p>
                 <div className="mt-8 flex gap-3">
                   <a
