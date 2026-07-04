@@ -14,9 +14,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Charity Ricabo — Digital Marketing & UI/UX Design",
+  title: "Charity Ricabo — UI/UX Design & Front-End Development",
   description:
-    "Portfolio of Charity Ricabo: strategy-led digital marketing, UI/UX design, corporate web concepting, and brand identity.",
+    "Portfolio of Charity Ricabo: Computer Engineering student crafting intuitive UI/UX and front-end web experiences. Open to tech internships.",
 };
 
 export default function RootLayout({

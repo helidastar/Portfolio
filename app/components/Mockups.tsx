@@ -54,6 +54,59 @@ export function BrowserFrame({
   );
 }
 
+export function TerminalFrame({
+  accent,
+  soft,
+}: {
+  accent: string;
+  soft: string;
+}) {
+  return (
+    <div className="rounded-xl bg-ink shadow-[0_24px_48px_-24px_rgba(51,40,42,0.5)] ring-1 ring-ink/20 overflow-hidden transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[0.5deg]">
+      <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-cream/10">
+        <span className="size-2.5 rounded-full bg-rose/70" />
+        <span className="size-2.5 rounded-full bg-blush/70" />
+        <span className="size-2.5 rounded-full bg-olive/70" />
+        <span className="ml-3 h-3 w-28 rounded-full bg-cream/10" />
+      </div>
+      <div className="p-5 font-mono text-[11px] leading-relaxed space-y-2">
+        <div className="flex gap-2 items-center">
+          <span style={{ color: accent }}>&gt;</span>
+          <span className="h-2.5 w-32 rounded-full bg-cream/40" />
+        </div>
+        <div className="flex gap-2 items-center pl-4">
+          <span className="h-2.5 w-44 rounded-full bg-cream/20" />
+        </div>
+        <div className="flex gap-2 items-center pl-4">
+          <span className="h-2.5 w-36 rounded-full bg-cream/20" />
+        </div>
+        <div
+          className="mt-3 rounded-md px-4 py-3 space-y-2"
+          style={{ background: `${soft}22` }}
+        >
+          <div className="flex justify-between">
+            <span className="h-2.5 w-24 rounded-full" style={{ background: soft, opacity: 0.6 }} />
+            <span className="h-2.5 w-10 rounded-full" style={{ background: accent }} />
+          </div>
+          <div className="flex justify-between">
+            <span className="h-2.5 w-28 rounded-full bg-cream/25" />
+            <span className="h-2.5 w-10 rounded-full bg-cream/25" />
+          </div>
+          <div className="flex justify-between">
+            <span className="h-2.5 w-20 rounded-full bg-cream/25" />
+            <span className="h-2.5 w-10 rounded-full bg-cream/25" />
+          </div>
+        </div>
+        <div className="flex gap-2 items-center pt-1">
+          <span style={{ color: accent }}>&gt;</span>
+          <span className="h-2.5 w-16 rounded-full bg-cream/40" />
+          <span className="inline-block h-3 w-1.5 animate-pulse" style={{ background: accent }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PhoneFrame({
   accent,
   soft,

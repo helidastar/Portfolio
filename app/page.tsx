@@ -1,5 +1,9 @@
 import Reveal from "./components/Reveal";
-import { BrowserFrame, PhoneFrame } from "./components/Mockups";
+import {
+  BrowserFrame,
+  PhoneFrame,
+  TerminalFrame,
+} from "./components/Mockups";
 
 const palette = {
   cream: "#f9f6f4",
@@ -10,96 +14,91 @@ const palette = {
 };
 
 const services = [
-  "Digital Marketing",
   "UI/UX Design",
-  "Corporate Web Concepting",
-  "Brand Identity",
-  "Landing Pages",
-  "Social Media Templates",
+  "Front-End Development",
+  "Web Design",
+  "Wireframing",
+  "Design Thinking",
+  "Hardware-Software Integration",
 ];
 
 const projects = [
   {
-    title: "Mộc — Heritage Art Book",
-    category: "Brand Identity · Social Campaign",
+    title: "GARBO",
+    category: "UI/UX & Front-End Development",
     year: "2026",
     description:
-      "Campaign identity and a full social template kit for a Vietnamese art book launch, translating traditional palettes into a modern digital system.",
+      "Designed intuitive, user-centered wireframes and interactive dashboards that turn manual waste management workflows into an organized digital system — front-end interfaces built for accessibility and clear data visualization, so local officials can track schedules, statuses, and community announcements.",
+    surface: "#eef0e3",
+    accent: palette.olive,
+    soft: palette.cream,
+    frame: "browser",
+  },
+  {
+    title: "Reflect.ly",
+    category: "Full-Stack Web App",
+    year: "2025",
+    description:
+      "Co-developed a mobile-first digital journaling web app, leading both front-end UI/UX design and back-end integration. Built core features, integrated secure database systems, and ran rigorous QA testing for performance and data privacy.",
     surface: palette.blush,
     accent: palette.rose,
     soft: palette.cream,
     frame: "phone",
   },
   {
-    title: "Atlas & Co.",
-    category: "Corporate Web Concept",
-    year: "2025",
-    description:
-      "A concept-to-wireframe engagement for a consulting firm: information architecture, landing page breakdowns, and a conversion-first component library.",
-    surface: palette.petal,
-    accent: palette.olive,
-    soft: palette.cream,
-    frame: "browser",
-  },
-  {
-    title: "Bloom Skincare",
-    category: "Landing Page · Digital Marketing",
-    year: "2025",
-    description:
-      "Product launch landing page with an A/B-tested hero, email capture flow, and ad creative system that kept the brand voice intact across channels.",
-    surface: "#eef0e3",
-    accent: palette.rose,
-    soft: palette.blush,
-    frame: "browser",
-  },
-  {
-    title: "Verde Collective",
-    category: "UI/UX Design",
+    title: "PalengKart",
+    category: "C#/.NET Console Application",
     year: "2024",
     description:
-      "Mobile app UX for a community marketplace — research, flows, and a high-fidelity UI kit built for handoff and fast iteration.",
-    surface: palette.blush,
-    accent: palette.olive,
-    soft: palette.petal,
-    frame: "phone",
+      "A standalone digital shopping cart and inventory kiosk tailored for small marketplace vendors — product browsing, cart selection, automated receipt generation, and .txt-based data logging for transaction traceability.",
+    surface: palette.petal,
+    accent: palette.rose,
+    soft: palette.blush,
+    frame: "terminal",
   },
 ];
 
 const experience = [
   {
-    role: "Digital Marketing & Design Lead",
-    place: "Freelance / Independent",
+    role: "Operations Committee — Marketing",
+    place: "LEGIONS Management",
+    period: "2025 — Present",
+    detail:
+      "A leadership program cultivating Technologian servant-leaders through dynamic engagement and experiential learning, supporting institutional events and initiatives.",
+  },
+  {
+    role: "Committee on Finance — Member",
+    place: "ICpEP.SE — CIT-U Chapter",
     period: "2024 — Present",
     detail:
-      "Strategy-led brand, web, and campaign work for small businesses and cultural projects.",
+      "Ensure organizational cash flow and receipts reconcile perfectly, keeping financial records clear, accurate, and transparent.",
   },
   {
-    role: "UI/UX Designer",
-    place: "Studio Placeholder",
-    period: "2022 — 2024",
+    role: "ICT Club — Secretary",
+    place: "High School",
+    period: "2017 — 2019",
     detail:
-      "Owned end-to-end product design: research, wireframes, high-fidelity UI, and dev handoff.",
-  },
-  {
-    role: "Marketing Associate",
-    place: "Company Placeholder",
-    period: "2020 — 2022",
-    detail:
-      "Ran social content systems and landing page experiments across paid and organic channels.",
+      "Managed club correspondence, maintained meeting minutes, and coordinated schedules for technology initiatives. Promoted to Secretary through peer election.",
   },
 ];
 
 const skills = [
-  "Brand Strategy",
   "UI/UX Design",
+  "Web Design",
+  "Front-End Coding",
+  "Wireframe Creation",
+  "Design Thinking",
   "Figma",
-  "Wireframing & Prototyping",
-  "Landing Page CRO",
-  "Social Media Systems",
-  "Content Strategy",
-  "Copywriting",
-  "Design Systems",
-  "Adobe Creative Suite",
+  "GitHub",
+  "Canva",
+  "Autodesk Fusion 360",
+  "VS Code",
+  "Cisco Packet Tracer",
+  "Tinkercad",
+  "Microsoft 365",
+  "Project Management Tools",
+  "Problem-Solving",
+  "Leadership",
 ];
 
 function SectionHeader({ index, label }: { index: string; label: string }) {
@@ -154,7 +153,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36 md:pb-28">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-              Digital Marketing · UI/UX · Brand Identity
+              UI/UX Design · Front-End Development · Computer Engineering
             </p>
           </Reveal>
           <Reveal delay={100}>
@@ -170,9 +169,9 @@ export default function Home() {
             <div className="mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
               <p className="max-w-md text-base md:text-lg leading-relaxed text-ink/70">
                 I&apos;m <strong className="text-ink">Charity Ricabo</strong> —
-                I bridge creative craft and marketing practicality: brand
-                identities, corporate web concepts, and campaigns built to
-                convert.
+                a Computer Engineering student who bridges creative craft and
+                technical depth: intuitive interfaces, front-end builds, and
+                user-centered design.
               </p>
               <div className="flex gap-3">
                 <a
@@ -217,38 +216,37 @@ export default function Home() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-20">
           <Reveal>
             <h3 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight">
-              Grounded strategy,{" "}
+              Grounded engineering,{" "}
               <span className="italic text-rose">elegant</span> execution.
             </h3>
           </Reveal>
           <Reveal delay={120}>
             <div className="space-y-5 text-ink/75 leading-relaxed">
               <p>
-                I work at the intersection of digital marketing and design —
-                the place where a brand stops being just beautiful and starts
-                being effective. My projects range from cultural work rooted in
-                traditional Vietnamese art to sharp, corporate web concepts for
-                growing businesses.
+                I&apos;m a versatile 3rd-year Computer Engineering student
+                combining a solid foundation in hardware-software integration
+                with a passion for front-end development and UI/UX design.
+                Experienced in IT support and customer service, I bring strong
+                problem-solving and communication skills to technical teams.
               </p>
               <p>
-                Whether it&apos;s a landing page breakdown, a social template
-                system, or a full identity, I bring the same approach:
-                structured thinking, editorial taste, and an obsession with the
-                details that make people trust a brand.
+                I&apos;m actively seeking a tech internship where I can build
+                intuitive web solutions, adapt to new frameworks quickly, and
+                contribute to impactful development projects.
               </p>
               <dl className="grid grid-cols-2 gap-6 pt-4">
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-[0.25em] text-olive">
                     Based in
                   </dt>
-                  <dd className="mt-1 font-serif text-lg">Philippines</dd>
+                  <dd className="mt-1 font-serif text-lg">Cebu, Philippines</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-[0.25em] text-olive">
-                    Focus
+                    Currently
                   </dt>
                   <dd className="mt-1 font-serif text-lg">
-                    Marketing × Design
+                    Open to internships
                   </dd>
                 </div>
               </dl>
@@ -262,14 +260,24 @@ export default function Home() {
         <SectionHeader index="02" label="Selected work" />
         <div className="grid gap-8 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal key={p.title} delay={(i % 2) * 120}>
+            <Reveal
+              key={p.title}
+              delay={(i % 2) * 120}
+              className={
+                projects.length % 2 === 1 && i === projects.length - 1
+                  ? "md:col-span-2"
+                  : ""
+              }
+            >
               <article
-                className="group rounded-2xl p-6 md:p-8 ring-1 ring-ink/10 transition-shadow duration-500 hover:shadow-[0_32px_64px_-32px_rgba(51,40,42,0.35)]"
+                className="group h-full rounded-2xl p-6 md:p-8 ring-1 ring-ink/10 transition-shadow duration-500 hover:shadow-[0_32px_64px_-32px_rgba(51,40,42,0.35)]"
                 style={{ background: p.surface }}
               >
-                <div className="pt-4 pb-10 px-2 md:px-6">
+                <div className="pt-4 pb-10 px-2 md:px-6 mx-auto max-w-xl">
                   {p.frame === "phone" ? (
                     <PhoneFrame accent={p.accent} soft={p.soft} />
+                  ) : p.frame === "terminal" ? (
+                    <TerminalFrame accent={p.accent} soft={p.soft} />
                   ) : (
                     <BrowserFrame accent={p.accent} soft={p.soft} />
                   )}
@@ -348,14 +356,33 @@ export default function Home() {
                 <h3 className="font-serif text-3xl md:text-4xl tracking-tight mt-14 mb-6">
                   Education
                 </h3>
-                <div className="border-l-2 border-olive pl-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-blush">
-                    20XX — 20XX
-                  </p>
-                  <h4 className="mt-2 font-serif text-xl">
-                    B.A. — Your Degree Here
-                  </h4>
-                  <p className="text-sm text-cream/60">Your University</p>
+                <div className="space-y-8">
+                  <div className="border-l-2 border-olive pl-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-blush">
+                      2023 — Present
+                    </p>
+                    <h4 className="mt-2 font-serif text-xl">
+                      B.S. Computer Engineering
+                    </h4>
+                    <p className="text-sm text-cream/60">
+                      Cebu Institute of Technology — University
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-olive pl-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-blush">
+                      2021 — 2023
+                    </p>
+                    <h4 className="mt-2 font-serif text-xl">
+                      Senior High School
+                    </h4>
+                    <p className="text-sm text-cream/60">
+                      Naga National High School
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-cream/75">
+                      City of Naga Scholar · Academic Excellence Awardee with
+                      High Honors
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -370,9 +397,14 @@ export default function Home() {
             04 · Contact
           </p>
           <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.05] tracking-tight max-w-3xl">
-            Let&apos;s make something{" "}
-            <span className="italic text-rose">strategic</span> together.
+            Let&apos;s build something{" "}
+            <span className="italic text-rose">intuitive</span> together.
           </h2>
+          <p className="mt-6 max-w-md text-ink/70 leading-relaxed">
+            Currently seeking a tech internship — if you&apos;re building
+            something and need a designer who codes, I&apos;d love to hear from
+            you.
+          </p>
           <a
             href="mailto:chrdy.4u@gmail.com"
             className="mt-10 inline-block rounded-full bg-ink text-cream px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-rose transition-colors"
@@ -391,11 +423,11 @@ export default function Home() {
             >
               GitHub
             </a>
-            <a href="#" className="hover:text-rose transition-colors">
-              LinkedIn
-            </a>
-            <a href="#" className="hover:text-rose transition-colors">
-              Behance
+            <a
+              href="mailto:chrdy.4u@gmail.com"
+              className="hover:text-rose transition-colors"
+            >
+              Email
             </a>
           </div>
         </div>
