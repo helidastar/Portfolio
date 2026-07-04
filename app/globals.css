@@ -53,6 +53,34 @@ html {
   animation: marquee 28s linear infinite;
 }
 
+/* Twinkling sparkles on the folder intro backdrop */
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15) rotate(25deg);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  color: #a39a94;
+  pointer-events: none;
+  user-select: none;
+  animation: sparkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
 /* Offset print effect for the hero name — crisp ink with a rose drop */
 .hero-name {
   text-shadow: 4px 4px 0 var(--color-rose);

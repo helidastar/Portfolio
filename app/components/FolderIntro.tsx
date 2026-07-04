@@ -7,6 +7,21 @@ import { useCallback, useEffect, useState } from "react";
 
 type Phase = "hidden" | "closed" | "opening" | "leaving";
 
+const sparkles = [
+  { top: "8%", left: "12%", size: 18, delay: 0 },
+  { top: "16%", left: "78%", size: 24, delay: 0.7 },
+  { top: "28%", left: "6%", size: 14, delay: 1.4 },
+  { top: "12%", left: "45%", size: 12, delay: 2.1 },
+  { top: "34%", left: "90%", size: 16, delay: 0.4 },
+  { top: "55%", left: "8%", size: 22, delay: 1.8 },
+  { top: "62%", left: "85%", size: 14, delay: 1.1 },
+  { top: "74%", left: "20%", size: 12, delay: 2.5 },
+  { top: "80%", left: "65%", size: 20, delay: 0.9 },
+  { top: "88%", left: "38%", size: 14, delay: 1.6 },
+  { top: "45%", left: "70%", size: 10, delay: 2.8 },
+  { top: "68%", left: "48%", size: 11, delay: 0.2 },
+];
+
 export default function FolderIntro() {
   const [phase, setPhase] = useState<Phase>("hidden");
 
@@ -64,6 +79,22 @@ export default function FolderIntro() {
       }`}
       aria-hidden={isOpening}
     >
+      {sparkles.map((s, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className="sparkle"
+          style={{
+            top: s.top,
+            left: s.left,
+            fontSize: s.size,
+            animationDelay: `${s.delay}s`,
+          }}
+        >
+          ✦
+        </span>
+      ))}
+
       <p className="mb-10 text-xs font-bold uppercase tracking-[0.35em] text-olive">
         Charity Ricabo · {new Date().getFullYear()}
       </p>
