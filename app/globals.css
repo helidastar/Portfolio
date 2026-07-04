@@ -9,6 +9,7 @@
   --color-ink: #33282a;
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
 body {
