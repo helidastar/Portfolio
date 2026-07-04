@@ -180,9 +180,8 @@ export default function Home() {
               <Reveal delay={200}>
                 <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
                   I&apos;m{" "}
-                  <strong className="text-ink">Charity Ricabo</strong> — a
-                  Computer Engineering student who craves to create innovative
-                  solutions at the intersection of technology and design.
+                  <strong className="text-ink">Charity</strong> — a
+                  Computer Engineering student with a passion for UI/UX design, fullstack development, and hardware prototyping. I love building intuitive digital experiences and exploring the intersection of design and technology.
                 </p>
                 <div className="mt-8 flex gap-3">
                   <a
