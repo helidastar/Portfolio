@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 /* Full-screen intro: a manila folder that opens on click, then slides
-   away to reveal the site. Shows once per browser session. */
+   away to reveal the site. Shows on every page load. */
 
 type Phase = "hidden" | "closed" | "opening" | "leaving";
 
@@ -26,9 +26,7 @@ export default function FolderIntro() {
   const [phase, setPhase] = useState<Phase>("hidden");
 
   useEffect(() => {
-    if (!sessionStorage.getItem("folder-intro-seen")) {
-      setPhase("closed");
-    }
+    setPhase("closed");
   }, []);
 
   useEffect(() => {
@@ -40,7 +38,6 @@ export default function FolderIntro() {
   }, [phase]);
 
   const dismiss = useCallback((instant: boolean) => {
-    sessionStorage.setItem("folder-intro-seen", "1");
     if (instant) {
       setPhase("hidden");
       return;
