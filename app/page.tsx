@@ -174,20 +174,18 @@ export default function Home() {
                 <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
                   Hello, <span className="italic text-rose">I&apos;m</span>
                   <br />
-                  <span className="hero-name text-cream">Cha!</span>
+                  <span className="hero-name text-ink">Cha!</span>
                 </h1>
               </Reveal>
               <Reveal delay={200}>
                 <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  Hi there! Welcome to my sleek, editorial corner of the
-                  internet&hellip; well, at least that&apos;s what I was going
-                  for. I&apos;m <strong className="text-ink">Charity</strong>
+                  Hi there! I&apos;m <strong className="text-ink">Charity but you can just call me cha~</strong>
                   {" — "}a Computer Engineering student passionate about UI/UX
                   design,
                   fullstack development, and hardware prototyping. I believe a
                   tool is only as sharp as its wielder, so I&apos;m committed
                   to honing my skills and building things that actually help
-                  people.
+                  people and myself.
                 </p>
                 <div className="mt-8 flex gap-3">
                   <a
