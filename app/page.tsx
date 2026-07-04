@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PixelGirl from "./components/PixelGirl";
 import Reveal from "./components/Reveal";
 import {
   BrowserFrame,
@@ -126,6 +127,32 @@ function SectionHeader({ index, label }: { index: string; label: string }) {
 export default function Home() {
   return (
     <main className="flex-1">
+      {/* Welcome marquee */}
+      <div className="bg-blush text-ink overflow-hidden py-2.5">
+        <div
+          className="marquee-track flex w-max whitespace-nowrap"
+          style={{ animationDuration: "20s" }}
+        >
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={`${copy}-${i}`}
+                  className="mx-10 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em]"
+                >
+                  Welcome to my
+                  <span className="font-serif italic normal-case text-base tracking-normal">
+                    Portfolio
+                  </span>
+                  · Let&apos;s start!
+                  <span className="ml-6 text-rose">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Nav */}
       <header className="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-ink/10">
         <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
@@ -162,31 +189,52 @@ export default function Home() {
           className="pointer-events-none absolute top-40 -left-32 size-80 rounded-full blur-3xl opacity-50"
           style={{ background: palette.petal }}
         />
-        <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-32 md:pb-28">
-          <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center">
-            <div>
+        <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-20 md:pb-24">
+          <div className="grid gap-10 lg:grid-cols-[5fr_7fr_5fr] lg:gap-8 items-center">
+            {/* Left zone — portrait */}
+            <Reveal
+              delay={200}
+              className="order-2 lg:order-none justify-self-center lg:justify-self-start"
+            >
+              <div className="rounded-t-full rounded-b-3xl bg-cream p-3 ring-1 ring-ink/10 shadow-[0_32px_64px_-32px_rgba(51,40,42,0.45)]">
+                <div className="relative w-60 sm:w-64 aspect-[3/4.4] rounded-t-full rounded-b-2xl overflow-hidden">
+                  <Image
+                    src="/cha.png"
+                    alt="Charity Ricabo among warm night lights"
+                    fill
+                    priority
+                    sizes="256px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="pt-3 pb-1 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">
+                  Cebu, Philippines ✦ CIT-U
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Center zone — greeting */}
+            <div className="order-1 lg:order-none text-center">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-                  UI/UX Design · Fullstack Development · Hardware Prototyping ·
-                  Computer Engineering
+                <div className="flex justify-center mb-5">
+                  <PixelGirl size={88} />
+                </div>
+                <h1 className="font-serif text-5xl sm:text-6xl xl:text-7xl tracking-tight">
+                  <span className="inline-block rounded-full bg-blush px-8 sm:px-10 py-3">
+                    HELLO!
+                  </span>
+                </h1>
+                <p className="mt-6 font-serif text-2xl sm:text-3xl tracking-tight">
+                  I&apos;m <span className="hero-name text-cream">Cha!</span>
                 </p>
               </Reveal>
               <Reveal delay={100}>
-                <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
-                  Hello, <span className="italic text-rose">I&apos;m</span>
-                  <br />
-                  <span className="hero-name text-cream">Cha!</span>
-                </h1>
-              </Reveal>
-              <Reveal delay={200}>
-                <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  I&apos;m{" "}
+                <p className="mt-6 mx-auto max-w-md text-base md:text-lg leading-relaxed text-ink/70">
                   <strong className="text-ink">Charity Ricabo</strong> — a
-                  Computer Engineering student who bridges creative craft and
-                  technical depth: intuitive interfaces, front-end builds, and
-                  user-centered design.
+                  Computer Engineering student who craves to create innovative
+                  solutions at the intersection of technology and design.
                 </p>
-                <div className="mt-8 flex gap-3">
+                <div className="mt-8 flex justify-center gap-3">
                   <a
                     href="#work"
                     className="rounded-full bg-ink text-cream px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-olive transition-colors"
@@ -202,17 +250,53 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
-            <Reveal delay={300} className="justify-self-center md:justify-self-end">
-              <div className="rotate-2 rounded-3xl bg-cream p-3 ring-1 ring-ink/10 shadow-[0_32px_64px_-32px_rgba(51,40,42,0.45)] transition-transform duration-500 hover:rotate-0">
-                <div className="relative w-60 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Image
-                    src="/cha.png"
-                    alt="Charity Ricabo among warm night lights"
-                    fill
-                    priority
-                    sizes="(min-width: 768px) 320px, 288px"
-                    className="object-cover"
-                  />
+
+            {/* Right zone — resume snapshot */}
+            <Reveal delay={300} className="order-3 w-full">
+              <div className="space-y-8 lg:pl-2">
+                <div>
+                  <span className="inline-block rounded-full bg-olive/15 text-olive px-5 py-2 text-[11px] font-bold uppercase tracking-[0.25em]">
+                    Creative Fields
+                  </span>
+                  <ul className="mt-4 space-y-1.5 font-serif text-lg leading-snug">
+                    <li>UI/UX Design</li>
+                    <li>Fullstack Development</li>
+                    <li>Hardware Prototyping</li>
+                    <li>Web Design</li>
+                  </ul>
+                </div>
+                <div>
+                  <span className="inline-block rounded-full bg-petal text-ink px-5 py-2 text-[11px] font-bold uppercase tracking-[0.25em]">
+                    Awards
+                  </span>
+                  <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-ink/75">
+                    <li>City of Naga Scholar</li>
+                    <li>Academic Excellence — High Honors</li>
+                    <li>Honor Roll</li>
+                  </ul>
+                </div>
+                <div>
+                  <span className="inline-block rounded-full bg-blush text-ink px-5 py-2 text-[11px] font-bold uppercase tracking-[0.25em]">
+                    Skills
+                  </span>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {["Figma", "Front-End Coding", "Wireframing", "Design Thinking", "GitHub"].map(
+                      (s) => (
+                        <span
+                          key={s}
+                          className="rounded-full border border-ink/20 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink/70"
+                        >
+                          {s}
+                        </span>
+                      )
+                    )}
+                    <a
+                      href="#resume"
+                      className="rounded-full bg-ink text-cream px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] hover:bg-rose transition-colors"
+                    >
+                      Full resume ↓
+                    </a>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -253,7 +337,7 @@ export default function Home() {
               <p>
                 I&apos;m a versatile 3rd-year Computer Engineering student
                 combining a solid foundation in hardware-software integration
-                with a passion for front-end development and UI/UX design.
+                with a passion for fullstack development and UI/UX design.
                 Experienced in IT support and customer service, I bring strong
                 problem-solving and communication skills to technical teams.
               </p>
@@ -429,9 +513,9 @@ export default function Home() {
             <span className="italic text-rose">intuitive</span> together.
           </h2>
           <p className="mt-6 max-w-md text-ink/70 leading-relaxed">
-            Currently seeking a tech internship — if you&apos;re building
-            something and need a designer who codes, I&apos;d love to hear from
-            you.
+            Always open to collaborations and new opportunities — if
+            you&apos;re building something and need a designer who codes,
+            I&apos;d love to hear from you.
           </p>
           <a
             href="mailto:chrdy.4u@gmail.com"
