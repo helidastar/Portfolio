@@ -179,8 +179,85 @@ export default function Home() {
         </nav>
       </header>
 
+      {/* Cover splash */}
+      <section
+        id="top"
+        className="relative overflow-hidden bg-gradient-to-b from-rose/50 via-blush/70 to-cream"
+      >
+        <div className="mx-auto max-w-6xl px-6 pt-8 pb-16 md:pb-20">
+          {/* Slash labels */}
+          <div className="flex items-center justify-between gap-4 font-serif italic text-sm text-ink/60">
+            <span>/Fullstack Development/</span>
+            <span className="hidden sm:inline">/UI·UX Design/</span>
+            <span>/Charity Ricabo — Cha/</span>
+          </div>
+
+          {/* Wordmark */}
+          <Reveal>
+            <div className="relative mt-10 md:mt-14 text-center">
+              <p className="font-serif italic text-lg md:text-xl text-ink/60">
+                /{new Date().getFullYear()}/
+              </p>
+              <span className="pointer-events-none absolute -top-2 right-[8%] text-rose text-3xl md:text-5xl">
+                ✦
+              </span>
+              <h1 className="font-serif text-[clamp(3.2rem,12.5vw,11rem)] leading-none tracking-[0.04em] bg-gradient-to-b from-rose via-rose/80 to-petal bg-clip-text text-transparent">
+                PORTFOLIO
+              </h1>
+            </div>
+          </Reveal>
+
+          {/* Peeking girl over pill bar */}
+          <Reveal delay={150}>
+            <div className="relative mx-auto mt-36 md:mt-40 max-w-2xl">
+              {/* Floating tool cubes */}
+              <div className="absolute -left-6 md:-left-24 -top-10 -rotate-12 size-12 md:size-16 rounded-2xl bg-gradient-to-br from-petal to-rose text-cream ring-2 ring-white/50 shadow-lg hidden sm:flex items-center justify-center font-bold text-sm md:text-base">
+                Fg
+              </div>
+              <div className="absolute -left-2 md:-left-14 top-16 rotate-6 size-10 md:size-12 rounded-xl bg-gradient-to-br from-blush to-rose/80 text-cream ring-2 ring-white/50 shadow-md hidden sm:flex items-center justify-center font-bold text-xs md:text-sm">
+                Gh
+              </div>
+              <div className="absolute -right-6 md:-right-24 -top-14 rotate-12 size-12 md:size-16 rounded-2xl bg-gradient-to-br from-rose to-olive/60 text-cream ring-2 ring-white/50 shadow-lg hidden sm:flex items-center justify-center font-bold text-sm md:text-base">
+                VS
+              </div>
+              <div className="absolute -right-2 md:-right-14 top-14 -rotate-6 size-10 md:size-12 rounded-xl bg-gradient-to-br from-petal to-rose text-cream ring-2 ring-white/50 shadow-md hidden sm:flex items-center justify-center font-bold text-xs md:text-sm">
+                Cv
+              </div>
+
+              {/* Girl peeking from behind the bar */}
+              <div className="absolute inset-x-0 bottom-[calc(100%-14px)] flex justify-center">
+                <div className="h-[132px] overflow-hidden">
+                  <PixelGirl size={168} />
+                </div>
+              </div>
+
+              {/* Pill bar */}
+              <div className="relative z-10 h-20 md:h-24 rounded-full bg-gradient-to-r from-rose via-[#d99fad] to-rose shadow-[0_24px_48px_-20px_rgba(206,143,158,0.65)] ring-1 ring-white/40">
+                {/* Fingers gripping the edge */}
+                <div className="absolute -top-1.5 inset-x-0 flex justify-center gap-28 md:gap-32">
+                  {[0, 1].map((hand) => (
+                    <div key={hand} className="flex gap-1">
+                      {[0, 1, 2].map((f) => (
+                        <span
+                          key={f}
+                          className="w-2.5 h-4 rounded-b-full bg-[#f7e4d5] ring-1 ring-ink/15"
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-8 text-center font-serif italic text-xl md:text-2xl text-rose">
+                /Welcome!/
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Hero */}
-      <section id="top" className="relative overflow-hidden">
+      <section className="relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full blur-3xl opacity-60"
           style={{ background: palette.blush }}
