@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "./components/Reveal";
 import {
   BrowserFrame,
@@ -23,6 +24,17 @@ const services = [
 ];
 
 const projects = [
+  {
+    title: "SAFE-AI",
+    category: "Hardware Prototyping · IoT & AI",
+    year: "2026",
+    description:
+      "Smart Appliance Fault Detection using AI — a low-cost, ESP32-based predictive home safety monitoring system using per-appliance sensors. A Computer Engineering research project spanning block diagram design, hardware prototyping, and testing strategy, built with a three-person team.",
+    surface: palette.petal,
+    accent: palette.olive,
+    soft: palette.cream,
+    frame: "browser",
+  },
   {
     title: "GARBO",
     category: "UI/UX & Front-End Development",
@@ -150,44 +162,61 @@ export default function Home() {
           className="pointer-events-none absolute top-40 -left-32 size-80 rounded-full blur-3xl opacity-50"
           style={{ background: palette.petal }}
         />
-        <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-36 md:pb-28">
-          <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-              UI/UX Design · Front-End Development · Computer Engineering ·
-              Hardware Prototyping
-            </p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
-              Hello, <span className="italic text-rose">I&apos;m</span>
-              <br />
-              <span className="hero-name text-cream">Cha!</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <div className="mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
-              <p className="max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                I&apos;m <strong className="text-ink">Charity Ricabo</strong> —
-                a Computer Engineering student who bridges creative craft and
-                technical depth: intuitive interfaces, front-end builds, and
-                user-centered design.
-              </p>
-              <div className="flex gap-3">
-                <a
-                  href="#work"
-                  className="rounded-full bg-ink text-cream px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-olive transition-colors"
-                >
-                  View work
-                </a>
-                <a
-                  href="#contact"
-                  className="rounded-full border border-ink/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:border-rose hover:text-rose transition-colors"
-                >
-                  Get in touch
-                </a>
-              </div>
+        <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-32 md:pb-28">
+          <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center">
+            <div>
+              <Reveal>
+                <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
+                  UI/UX Design · Fullstack Development · Hardware Prototyping ·
+                  Computer Engineering
+                </p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
+                  Hello, <span className="italic text-rose">I&apos;m</span>
+                  <br />
+                  <span className="hero-name text-cream">Cha!</span>
+                </h1>
+              </Reveal>
+              <Reveal delay={200}>
+                <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
+                  I&apos;m{" "}
+                  <strong className="text-ink">Charity Ricabo</strong> — a
+                  Computer Engineering student who bridges creative craft and
+                  technical depth: intuitive interfaces, front-end builds, and
+                  user-centered design.
+                </p>
+                <div className="mt-8 flex gap-3">
+                  <a
+                    href="#work"
+                    className="rounded-full bg-ink text-cream px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-olive transition-colors"
+                  >
+                    View work
+                  </a>
+                  <a
+                    href="#contact"
+                    className="rounded-full border border-ink/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:border-rose hover:text-rose transition-colors"
+                  >
+                    Get in touch
+                  </a>
+                </div>
+              </Reveal>
             </div>
-          </Reveal>
+            <Reveal delay={300} className="justify-self-center md:justify-self-end">
+              <div className="rotate-2 rounded-3xl bg-cream p-3 ring-1 ring-ink/10 shadow-[0_32px_64px_-32px_rgba(51,40,42,0.45)] transition-transform duration-500 hover:rotate-0">
+                <div className="relative w-60 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden">
+                  <Image
+                    src="/cha.png"
+                    alt="Charity Ricabo among warm night lights"
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 320px, 288px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -245,7 +274,7 @@ export default function Home() {
                     Currently
                   </dt>
                   <dd className="mt-1 font-serif text-lg">
-                    Open to internships
+                    Works as a Software Engineer Intern at Innodata Knowledge Services 
                   </dd>
                 </div>
               </dl>
