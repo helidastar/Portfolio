@@ -74,15 +74,15 @@ const projects = [
 const experience = [
   {
     role: "Operations Committee — Marketing",
-    place: "LEGIONS Management",
-    period: "2025 — Present",
+    place: "Legions Management",
+    period: "2025 — 2026",
     detail:
       "A leadership program cultivating Technologian servant-leaders through dynamic engagement and experiential learning, supporting institutional events and initiatives.",
   },
   {
-    role: "Committee on Finance — Member",
+    role: "Committee on Finance ",
     place: "ICpEP.SE — CIT-U Chapter",
-    period: "2024 — Present",
+    period: "2024 — 2026",
     detail:
       "Ensure organizational cash flow and receipts reconcile perfectly, keeping financial records clear, accurate, and transparent.",
   },
@@ -182,13 +182,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  Hi there! I&apos;m <strong className="text-ink">Charity but you can just call me cha~</strong>
-                  {" — "}a Computer Engineering student passionate about UI/UX
-                  design,
-                  fullstack development, and hardware prototyping. I believe a
-                  tool is only as sharp as its wielder, so I&apos;m committed
-                  to honing my skills and building things that actually help
-                  people and myself.
+                  Hi there! I&apos;m <strong className="text-ink">Charity</strong>, but you can just call me <strong className="text-ink">Cha~</strong>. I&apos;m a Computer Engineering student passionate about web design and development, and I&apos;m also interested in hardware prototyping. I believe that stepping out of your comfort zone—trying new things little by little—is the best way to grow and improve.
                 </p>
                 <div className="mt-8 flex gap-3">
                   <a

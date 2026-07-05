@@ -1,11 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-/* Full-screen intro: a manila folder that opens on click, then slides
-   away to reveal the site. Shows on every page load. */
+/* Full-screen intro: a skeuomorphic manila folder that floats, tilts
+   toward the cursor, peeks open on hover, and opens on click before
+   sliding away to reveal the site. Shows on every page load. */
 
 type Phase = "hidden" | "closed" | "opening" | "leaving";
+
+const NOISE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0 0.16 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 const sparkles = [
   { top: "8%", left: "12%", size: 18, delay: 0 },
@@ -24,6 +28,7 @@ const sparkles = [
 
 export default function FolderIntro() {
   const [phase, setPhase] = useState<Phase>("hidden");
+  const tiltRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     setPhase("closed");
@@ -43,8 +48,8 @@ export default function FolderIntro() {
       return;
     }
     setPhase("opening");
-    window.setTimeout(() => setPhase("leaving"), 750);
-    window.setTimeout(() => setPhase("hidden"), 1500);
+    window.setTimeout(() => setPhase("leaving"), 850);
+    window.setTimeout(() => setPhase("hidden"), 1650);
   }, []);
 
   useEffect(() => {
@@ -66,6 +71,21 @@ export default function FolderIntro() {
     dismiss(reduced);
   };
 
+  const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (phase !== "closed" || !tiltRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    tiltRef.current.style.transform = `perspective(900px) rotateY(${(
+      x * 10
+    ).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`;
+  };
+
+  const handleLeave = () => {
+    if (tiltRef.current) tiltRef.current.style.transform = "";
+  };
+
   const isOpening = phase === "opening" || phase === "leaving";
   const isLeaving = phase === "leaving";
 
@@ -76,6 +96,13 @@ export default function FolderIntro() {
       }`}
       aria-hidden={isOpening}
     >
+      {/* Paper-grain texture over the whole backdrop */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60 mix-blend-multiply"
+        style={{ backgroundImage: NOISE }}
+      />
+
       {sparkles.map((s, i) => (
         <span
           key={i}
@@ -92,56 +119,104 @@ export default function FolderIntro() {
         </span>
       ))}
 
-      <p className="mb-10 text-xs font-bold uppercase tracking-[0.35em] text-olive">
+      <p className="mb-12 text-xs font-bold uppercase tracking-[0.35em] text-olive">
         Charity Ricabo · {new Date().getFullYear()}
       </p>
 
-      <button
-        type="button"
-        onClick={open}
-        aria-label="Open my portfolio"
-        className="group relative w-[340px] max-w-[85vw] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-rose rounded-xl"
-      >
-        {/* Folder tab */}
-        <span className="absolute -top-5 left-6 h-6 w-32 rounded-t-lg bg-[#e2c990]" />
+      <div className="relative">
+        {/* Ground shadow (stays put while the folder floats) */}
+        <span
+          aria-hidden="true"
+          className="folder-shadow absolute -bottom-10 inset-x-8 h-6 rounded-[50%] bg-ink/30 blur-lg"
+        />
 
-        {/* Folder body */}
-        <span className="relative block h-52 rounded-tl rounded-tr-xl rounded-b-xl bg-[#e2c990] shadow-[0_28px_48px_-24px_rgba(51,40,42,0.5)]">
-          {/* Paper inside */}
+        <button
+          type="button"
+          onClick={open}
+          onMouseMove={handleMove}
+          onMouseLeave={handleLeave}
+          aria-label="Open my portfolio"
+          className={`group relative block w-[340px] max-w-[85vw] cursor-pointer rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-rose ${
+            isOpening ? "" : "folder-float"
+          }`}
+        >
           <span
-            className={`absolute inset-x-4 top-2 flex h-44 flex-col gap-2 rounded-lg border border-ink/10 bg-cream p-4 text-left transition-transform duration-700 ${
-              isOpening ? "-translate-y-14 -rotate-2" : ""
-            }`}
+            ref={tiltRef}
+            className="block transition-transform duration-300 ease-out [transform-style:preserve-3d]"
           >
-            <span className="font-mono text-[11px] text-ink/50">
-              inside: about · work · resume…
+            {/* Folder tab */}
+            <span className="absolute -top-6 left-6 flex h-7 w-36 items-start justify-center rounded-t-lg bg-gradient-to-b from-[#dcc086] to-[#d2b26b] pt-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
+              <span className="font-mono text-[10px] tracking-[0.25em] text-ink/45">
+                CHA-{new Date().getFullYear()}
+              </span>
             </span>
-            <span className="block h-1.5 w-3/4 rounded-full bg-blush" />
-            <span className="block h-1.5 w-1/2 rounded-full bg-petal" />
-            <span className="block h-1.5 w-2/3 rounded-full bg-blush" />
-          </span>
 
-          {/* Folder flap (front) */}
-          <span
-            className={`absolute inset-x-0 bottom-0 flex h-36 origin-bottom flex-col items-center justify-center rounded-xl border-t border-[#d3b87e] bg-[#ecd8a8] transition-transform duration-700 ${
-              isOpening ? "[transform:perspective(700px)_rotateX(-35deg)]" : ""
-            }`}
-          >
-            <span className="font-script text-6xl leading-none text-ink -mt-4">
-              Portfolio
-            </span>
-            <span className="mt-3 inline-block -rotate-2 border border-ink/15 bg-cream px-4 py-1.5 font-mono text-[11px] tracking-wide text-ink shadow-sm">
-              CHARITY RICABO · /cha/
-            </span>
-            <span className="absolute right-5 top-3 text-rose text-lg">✦</span>
-            <span className="absolute left-5 bottom-3 text-olive text-sm">
-              ✦
+            {/* Folder back panel */}
+            <span className="relative block h-56 rounded-tl rounded-tr-xl rounded-b-xl bg-gradient-to-b from-[#d8ba7c] to-[#c9a95f] shadow-[0_30px_50px_-22px_rgba(51,40,42,0.55),inset_0_10px_14px_-10px_rgba(51,40,42,0.35)]">
+              {/* Paper stack inside */}
+              <span
+                className={`absolute inset-x-9 top-1 block h-44 -rotate-2 rounded-md border border-ink/10 bg-blush shadow-sm transition-transform duration-700 ${
+                  isOpening
+                    ? "-translate-y-24 -rotate-6"
+                    : "group-hover:-translate-y-2.5"
+                }`}
+                style={{ transitionDelay: isOpening ? "120ms" : "0ms" }}
+              />
+              <span
+                className={`absolute inset-x-7 top-2 block h-44 rotate-1 rounded-md border border-ink/10 bg-white shadow-sm transition-transform duration-700 ${
+                  isOpening
+                    ? "-translate-y-20 rotate-3"
+                    : "group-hover:-translate-y-1.5"
+                }`}
+                style={{ transitionDelay: isOpening ? "60ms" : "0ms" }}
+              />
+              <span
+                className={`absolute inset-x-5 top-3 flex h-44 flex-col gap-2 rounded-md border border-ink/10 bg-cream p-4 text-left shadow-sm transition-transform duration-700 ${
+                  isOpening
+                    ? "-translate-y-14 -rotate-2"
+                    : "group-hover:-translate-y-1"
+                }`}
+              >
+                <span className="font-mono text-[11px] text-ink/50">
+                  inside: about · work · resume…
+                </span>
+                <span className="block h-1.5 w-3/4 rounded-full bg-blush" />
+                <span className="block h-1.5 w-1/2 rounded-full bg-petal" />
+                <span className="block h-1.5 w-2/3 rounded-full bg-blush" />
+              </span>
+
+              {/* Folder flap (front) */}
+              <span
+                className={`absolute inset-x-0 bottom-0 flex h-[9.5rem] origin-bottom flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#f0ddb2] via-[#e8d09a] to-[#dcbf82] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-2px_4px_rgba(51,40,42,0.15),0_-4px_10px_-6px_rgba(51,40,42,0.2)] transition-transform duration-700 ${
+                  isOpening
+                    ? "[transform:perspective(700px)_rotateX(-38deg)]"
+                    : "group-hover:[transform:perspective(700px)_rotateX(-10deg)]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-xl opacity-70 mix-blend-multiply"
+                  style={{ backgroundImage: NOISE }}
+                />
+                <span className="font-script text-6xl leading-none text-ink -mt-3 [text-shadow:0_1px_0_rgba(255,255,255,0.5)]">
+                  Portfolio
+                </span>
+                <span className="mt-3 inline-block -rotate-2 border border-ink/15 bg-cream px-4 py-1.5 font-mono text-[11px] tracking-wide text-ink shadow-[0_3px_6px_-3px_rgba(51,40,42,0.4)]">
+                  CHARITY RICABO · /cha/
+                </span>
+                <span className="absolute right-5 top-3 text-rose text-lg">
+                  ✦
+                </span>
+                <span className="absolute left-5 bottom-3 text-olive text-sm">
+                  ✦
+                </span>
+              </span>
             </span>
           </span>
-        </span>
-      </button>
+        </button>
+      </div>
 
-      <p className="mt-10 font-mono text-xs tracking-widest text-ink/50 group-hover:text-ink">
+      <p className="mt-14 font-mono text-xs tracking-widest text-ink/50">
         {isOpening ? "opening…" : "[ click the folder to open ]"}
       </p>
 
