@@ -73,11 +73,11 @@ const projects = [
 
 const experience = [
   {
-    role: "Operations Committee — Marketing",
-    place: "Legions Management",
-    period: "2025 — 2026",
+    role: "Software Engineer Intern",
+    place: "Innodata Knowledge Services Inc. Mandaue Branch",
+    period: "2026",
     detail:
-      "A leadership program cultivating Technologian servant-leaders through dynamic engagement and experiential learning, supporting institutional events and initiatives.",
+      "Helped developed and maintain internal web applications, collaborating with cross-functional teams to implement new features and optimize existing code. Gained hands-on experience in full-stack development, debugging, and version control.",
   },
   {
     role: "Committee on Finance ",
@@ -85,6 +85,13 @@ const experience = [
     period: "2024 — 2026",
     detail:
       "Ensure organizational cash flow and receipts reconcile perfectly, keeping financial records clear, accurate, and transparent.",
+  },
+  {
+    role: "Operations Committee — Marketing",
+    place: "Legions Management",
+    period: "2025 — 2026",
+    detail:
+      "A leadership program cultivating Technologian servant-leaders through dynamic engagement and experiential learning, supporting institutional events and initiatives.",
   },
   {
     role: "ICT Club — Secretary",
@@ -126,7 +133,7 @@ function SectionHeader({ index, label }: { index: string; label: string }) {
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <main id="site" className="flex-1">
       <FolderIntro />
 
       {/* Nav */}
@@ -182,7 +189,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  Hi there! I&apos;m <strong className="text-ink">Charity</strong>, but you can just call me <strong className="text-ink">Cha~</strong>. I&apos;m a Computer Engineering student passionate about web design and development, and I&apos;m also interested in hardware prototyping. I believe that stepping out of your comfort zone—trying new things little by little—is the best way to grow and improve.
+                  Hi! I&apos;m <strong className="text-ink">Charity</strong>, but you can just call me <strong className="text-ink">Cha~</strong>. I&apos;m a Computer Engineering student passionate about software development, and I&apos;m also interested in hardware prototyping. I believe that stepping out of your comfort zone—trying new things little by little—is the best way to grow and improve.
                 </p>
                 <div className="mt-8 flex gap-3">
                   <a
@@ -396,6 +403,9 @@ export default function Home() {
                     <p className="text-sm text-cream/60">
                       Cebu Institute of Technology — University
                     </p>
+                    <p className="mt-2 text-sm leading-relaxed text-cream/75">
+                      City of Naga Scholar, Honor Roll Student Awardee for Academic Excellence 
+                    </p>
                   </div>
                   <div className="border-l-2 border-olive pl-6">
                     <p className="text-xs font-bold uppercase tracking-[0.25em] text-blush">
@@ -408,7 +418,7 @@ export default function Home() {
                       Naga National High School
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-cream/75">
-                      City of Naga Scholar · Academic Excellence Awardee with
+                      Academic Excellence Awardee with
                       High Honors
                     </p>
                   </div>
