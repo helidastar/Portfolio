@@ -119,6 +119,35 @@ html {
   }
 }
 
+/* Site reveal — content spreads and fades out from the center as the
+   folder intro slides away. Applied to <main> once, on dismiss. */
+@keyframes site-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    clip-path: circle(0% at 50% 50%);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+.site-reveal {
+  animation: site-spread 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-reveal {
+    animation: none;
+  }
+}
+
 /* Offset print effect for the hero name — crisp ink with a rose drop */
 .hero-name {
   text-shadow: 4px 4px 0 var(--color-rose);

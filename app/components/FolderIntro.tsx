@@ -42,15 +42,29 @@ export default function FolderIntro() {
     };
   }, [phase]);
 
-  const dismiss = useCallback((instant: boolean) => {
-    if (instant) {
-      setPhase("hidden");
-      return;
-    }
-    setPhase("opening");
-    window.setTimeout(() => setPhase("leaving"), 850);
-    window.setTimeout(() => setPhase("hidden"), 1650);
+  const revealSite = useCallback(() => {
+    const site = document.getElementById("site");
+    if (!site) return;
+    site.classList.remove("site-reveal");
+    // Force reflow so the animation restarts cleanly.
+    void site.offsetWidth;
+    site.classList.add("site-reveal");
   }, []);
+
+  const dismiss = useCallback(
+    (instant: boolean) => {
+      if (instant) {
+        setPhase("hidden");
+        return;
+      }
+      setPhase("opening");
+      // Start the center spread as the folder lifts away.
+      window.setTimeout(revealSite, 850);
+      window.setTimeout(() => setPhase("leaving"), 850);
+      window.setTimeout(() => setPhase("hidden"), 1650);
+    },
+    [revealSite]
+  );
 
   useEffect(() => {
     if (phase !== "closed") return;
