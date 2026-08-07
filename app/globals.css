@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f9f6f4;
-  --color-blush: #eacfd9;
-  --color-petal: #f2cecd;
-  --color-rose: #ce8f9e;
-  --color-olive: #818455;
-  --color-ink: #33282a;
+  /* Dark galaxy palette. Token names are kept from the light theme:
+     "cream" is now deep space, "ink" is starlight. */
+  --color-cream: #07040f;
+  --color-blush: #ffb3d9;
+  --color-petal: #c56ce0;
+  --color-rose: #ff5ea8;
+  --color-olive: #a98bff;
+  --color-ink: #f2e9fb;
+  /* Panels that sit above the void */
+  --color-void: #0d0720;
+  --color-nebula: #150c2c;
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-great-vibes), cursive;
 }
 
-body {
+html {
   background: var(--color-cream);
+  scroll-behavior: smooth;
+}
+
+/* Transparent so the fixed galaxy layers behind it stay visible. */
+body {
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -23,20 +34,129 @@ body {
   color: var(--color-cream);
 }
 
-html {
-  scroll-behavior: smooth;
+/* ---- Galaxy backdrop ------------------------------------------------ */
+
+/* Nebula clouds — soft pink/violet light bleeding through the dark. */
+.galaxy {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      60rem 40rem at 12% 8%,
+      rgba(255, 94, 168, 0.22),
+      transparent 65%
+    ),
+    radial-gradient(
+      50rem 38rem at 88% 22%,
+      rgba(169, 139, 255, 0.2),
+      transparent 65%
+    ),
+    radial-gradient(
+      55rem 45rem at 70% 78%,
+      rgba(197, 108, 224, 0.18),
+      transparent 68%
+    ),
+    radial-gradient(
+      40rem 30rem at 20% 92%,
+      rgba(255, 179, 217, 0.12),
+      transparent 70%
+    ),
+    var(--color-cream);
 }
 
-/* Subtle grain/noise overlay across the whole page */
+/* Two parallax star layers, drifting at different speeds. */
+.stars,
+.stars-far {
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.stars {
+  background-image:
+    radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 130px 80px, #ffd9ec, transparent),
+    radial-gradient(1.8px 1.8px at 260px 160px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 60px 220px, #e3d4ff, transparent),
+    radial-gradient(1.5px 1.5px at 320px 60px, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 200px 300px, #ffc2e0, transparent);
+  background-size: 380px 380px;
+  opacity: 0.75;
+  animation: drift 140s linear infinite;
+}
+
+.stars-far {
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #cbb8ff, transparent),
+    radial-gradient(1px 1px at 180px 20px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 170px, #ffb3d9, transparent),
+    radial-gradient(1px 1px at 230px 120px, #fff, transparent);
+  background-size: 260px 260px;
+  opacity: 0.45;
+  animation: drift 260s linear infinite reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-380px, -380px, 0);
+  }
+}
+
+/* Constellation line network drawn over the nebula. */
+.constellations {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.constellations line {
+  stroke: rgba(255, 94, 168, 0.35);
+  stroke-width: 0.6;
+}
+
+.constellations circle {
+  fill: #ffd9ec;
+  animation: star-pulse 4s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .stars-far,
+  .constellations circle {
+    animation: none;
+  }
+}
+
+/* Faint grain over the whole page, lightened rather than multiplied so it
+   reads as cosmic dust on a dark ground. */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0 0.16 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Scrolling services marquee */
@@ -50,82 +170,260 @@ html {
 }
 
 .marquee-track {
-  animation: marquee 28s linear infinite;
+  animation: marquee 64s linear infinite;
 }
 
-/* Twinkling sparkles on the folder intro backdrop */
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 0.12;
-    transform: scale(0.6) rotate(0deg);
+/* Skill orbit. The node field revolves slowly and each node counter-rotates
+   so its icon stays upright; the whole thing stops as soon as a pointer or
+   keyboard focus enters, so nodes are never a moving target. */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.15) rotate(25deg);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.sparkle {
-  position: absolute;
-  color: #a39a94;
-  pointer-events: none;
-  user-select: none;
-  animation: sparkle 3.2s ease-in-out infinite;
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-spin {
+  animation: orbit-spin 90s linear infinite;
+}
+
+.orbit-node {
+  animation: orbit-spin-reverse 90s linear infinite;
+}
+
+.orbit:hover .orbit-spin,
+.orbit:hover .orbit-node,
+.orbit:focus-within .orbit-spin,
+.orbit:focus-within .orbit-node {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sparkle {
+  .orbit-spin,
+  .orbit-node {
     animation: none;
-    opacity: 0.25;
   }
 }
 
-/* Idle bobbing for the intro folder */
-@keyframes folder-float {
+/* Graph paper behind the hero text — fine minor lines with a heavier line
+   every fifth cell, faded out at the edges so it never reads as a boxed-in
+   panel. Sits behind the flip card and stays put while the card turns. */
+.grid-paper {
+  position: absolute;
+  inset: -2.5rem -3rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 1.5rem;
+  background-image:
+    linear-gradient(rgba(255, 94, 168, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 94, 168, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(242, 233, 251, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 233, 251, 0.07) 1px, transparent 1px);
+  background-size:
+    150px 150px,
+    150px 150px,
+    30px 30px,
+    30px 30px;
+  /* Fade the paper out towards the edges rather than cutting it off. */
+  mask-image: radial-gradient(
+    115% 95% at 30% 45%,
+    #000 35%,
+    rgba(0, 0, 0, 0.45) 62%,
+    transparent 88%
+  );
+}
+
+/* One square surface, shared by both sides of the hero card, so the front and
+   the back are visibly the same object seen from either side. Translucent, so
+   the graph paper behind it still reads through. */
+.flip-card-panel {
+  height: 100%;
+  padding: 2rem 1.75rem;
+  border: 1px solid rgba(242, 233, 251, 0.15);
+  border-radius: 1.5rem;
+  background: rgba(13, 7, 32, 0.66);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 40px 80px -40px rgba(255, 94, 168, 0.45),
+    inset 0 1px 0 0 rgba(242, 233, 251, 0.07);
+}
+
+@media (min-width: 640px) {
+  .flip-card-panel {
+    padding: 2.5rem 2.25rem;
+  }
+}
+
+/* The hero column is one card with two sides. Both faces occupy the same grid
+   cell so the card is as tall as the taller side and the layout never jumps
+   mid-turn. */
+.flip-card {
+  perspective: 1600px;
+}
+
+.flip-card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  /* Safari still needs the prefixed property to hide a turned-away face. */
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* A turn is disorienting for anyone who asked for less motion, so the two
+   sides simply cross-fade instead. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transition: none;
+  }
+
+  .flip-card-inner.is-flipped {
+    transform: none;
+  }
+
+  .flip-card-face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+
+  .flip-card-back {
+    transform: none;
+    opacity: 0;
+  }
+
+  .flip-card-inner:not(.is-flipped) .flip-card-back,
+  .flip-card-inner.is-flipped .flip-card-face:not(.flip-card-back) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .flip-card-inner.is-flipped .flip-card-back {
+    opacity: 1;
+  }
+}
+
+/* Keyboard focus is visible everywhere, and never on mouse click. */
+:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--color-rose);
+  outline-offset: 3px;
+}
+
+/* Entrance reveals resolve instantly when motion is unwelcome. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Scroll cue — a slow nudge downward, matching the hero's quiet register. */
+@keyframes scroll-nudge {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(4px);
   }
 }
 
-.folder-float {
-  animation: folder-float 4.5s ease-in-out infinite;
-}
-
-@keyframes shadow-breathe {
-  0%,
-  100% {
-    transform: scaleX(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: scaleX(0.88);
-    opacity: 0.2;
-  }
-}
-
-.folder-shadow {
-  animation: shadow-breathe 4.5s ease-in-out infinite;
+.scroll-cue {
+  display: inline-block;
+  animation: scroll-nudge 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .folder-float,
-  .folder-shadow {
+  .scroll-cue {
     animation: none;
   }
 }
 
-/* Offset print effect for the hero name — crisp ink with a rose drop */
+/* The star logo ships without its halo so it stays crisp; the glow is
+   re-created here and gently breathes. */
+.logo-star {
+  filter: drop-shadow(0 0 6px rgba(255, 94, 168, 0.55))
+    drop-shadow(0 0 14px rgba(197, 108, 224, 0.4));
+  animation: logo-glow 4s ease-in-out infinite;
+}
+
+@keyframes logo-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(255, 94, 168, 0.45))
+      drop-shadow(0 0 12px rgba(197, 108, 224, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 94, 168, 0.75))
+      drop-shadow(0 0 22px rgba(197, 108, 224, 0.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-star {
+    animation: none;
+  }
+}
+
+/* Slowly rotating circular text on the contact monogram badge */
+@keyframes badge-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge-spin {
+  animation: badge-spin 26s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-spin {
+    animation: none;
+  }
+}
+
+/* Hero name glows like a star instead of the old offset print shadow */
 .hero-name {
-  text-shadow: 4px 4px 0 var(--color-rose);
+  text-shadow:
+    3px 3px 0 var(--color-rose),
+    0 0 28px rgba(255, 94, 168, 0.55),
+    0 0 60px rgba(197, 108, 224, 0.35);
 }
 
 @media (min-width: 768px) {
   .hero-name {
-    text-shadow: 6px 6px 0 var(--color-rose);
+    text-shadow:
+      5px 5px 0 var(--color-rose),
+      0 0 36px rgba(255, 94, 168, 0.6),
+      0 0 80px rgba(197, 108, 224, 0.4);
   }
 }
