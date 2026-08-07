@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Great_Vibes, Manrope } from "next/font/google";
 import "./globals.css";
+import Constellations from "./components/Constellations";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -35,7 +36,13 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${manrope.variable} ${greatVibes.variable} h-full antialiased`}
     >
-      <body className="grain min-h-full flex flex-col">{children}</body>
+      <body className="grain min-h-full flex flex-col">
+        <div className="galaxy" aria-hidden="true" />
+        <div className="stars-far" aria-hidden="true" />
+        <div className="stars" aria-hidden="true" />
+        <Constellations />
+        {children}
+      </body>
     </html>
   );
 }
