@@ -1,19 +1,48 @@
 import Image from "next/image";
-import FolderIntro from "./components/FolderIntro";
+import ProfileCard from "./components/ProfileCard";
 import Reveal from "./components/Reveal";
+import SkillMap from "./components/SkillMap";
+import Star from "./components/Star";
+import CopyEmail from "./components/CopyEmail";
+import HeroCard from "./components/HeroCard";
 import {
   BrowserFrame,
   PhoneFrame,
+  ScreenshotFrame,
   TerminalFrame,
 } from "./components/Mockups";
 
-const palette = {
-  cream: "#f9f6f4",
-  blush: "#eacfd9",
-  petal: "#f2cecd",
-  rose: "#ce8f9e",
-  olive: "#818455",
+type Project = {
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  surface: string;
+  accent: string;
+  soft: string;
+  frame: string;
+  image?: string;
+  repo?: string;
+  demo?: string;
+  /* Why a card has no links — shown in place of the buttons. */
+  linksNote?: string;
 };
+
+const palette = {
+  void: "#0d0720",
+  nebula: "#150c2c",
+  deepViolet: "#12082a",
+  blush: "#ffb3d9",
+  petal: "#c56ce0",
+  rose: "#ff5ea8",
+  olive: "#a98bff",
+};
+
+const stats = [
+  { value: "6", label: "Projects Built", icon: "star" },
+  { value: "3rd", label: "Year CpE", icon: "◈" },
+  { value: "2", label: "Shipped in Internship", icon: "❁" },
+];
 
 const services = [
   "UI/UX Design",
@@ -24,49 +53,77 @@ const services = [
   "Hardware-Software Integration",
 ];
 
-const projects = [
+const projects: Project[] = [
   {
-    title: "SAFE-AI",
-    category: "Hardware Prototyping · IoT & AI",
+    title: "RFI Response Agent",
+    category: "Front-End Development · Innodata Knowledge Services Inc.",
     year: "2026",
     description:
-      "Smart Appliance Fault Detection using AI — a low-cost, ESP32-based predictive home safety monitoring system using per-appliance sensors. A Computer Engineering research project spanning block diagram design, hardware prototyping, and testing strategy, built with a three-person team.",
-    surface: palette.petal,
-    accent: palette.olive,
-    soft: palette.cream,
+      "Turns a manual RFI workbook — hundreds of questions answered by hand — into a single upload. Approved Q&A files build a knowledge base; a draft workbook comes back filled in, with every answer drafted from the closest past responses via Azure OpenAI. What took a team days of copy-paste now runs in one pass, with reviewers editing instead of writing from scratch. I led the front end in Next.js and Tailwind — knowledge base, extraction, and dashboard screens — plus the API routes for upload, processing, and export.",
+    surface: palette.nebula,
+    accent: palette.rose,
+    soft: palette.void,
     frame: "browser",
+    image: "/rfi-app.png",
+    linksNote: "Internal build — source and demo are private",
+  },
+  {
+    title: "LIT Matrix",
+    category: "Full-Stack Development · Innodata Knowledge Services Inc.",
+    year: "2026",
+    description:
+      "A five-module internal platform for a legal business unit — AI search, resource utilization, a media repository, a document assistant, and the Skills Matrix. I owned the Skills Matrix: one searchable place to see who knows what across every team, in both a matrix grid and a network view, with tier filters, per-employee detail modals, and roll-up stats that replace chasing people over email. Full stack — Next.js and Tailwind on the client, Express, Prisma, and PostgreSQL behind it.",
+    surface: palette.deepViolet,
+    accent: palette.olive,
+    soft: palette.void,
+    frame: "browser",
+    image: "/lit-app.png",
+    linksNote: "Internal build — source and demo are private",
+  },
+  {
+    title: "MySpace Café",
+    category: "Full-Stack Development · Personal Project",
+    year: "2026",
+    description:
+      "A café kiosk and its back room in one app. Customers browse the menu and order; behind the counter every item is tracked by SKU with stock on hand, ingredient cost against menu price, low-stock and price-threshold alerts, and popularity drawn as sparklines. Built with React 19 and TypeScript on Vite, Tailwind, and an Express server, with Google Gemini answering questions about the menu and the Web Audio API giving the kiosk its sounds.",
+    surface: palette.nebula,
+    accent: palette.petal,
+    soft: palette.void,
+    frame: "browser",
+    repo: "https://github.com/helidastar/MySpace",
   },
   {
     title: "GARBO",
-    category: "UI/UX & Front-End Development",
+    category: "Full-Stack Development · CIT-University",
     year: "2026",
     description:
-      "Designed intuitive, user-centered wireframes and interactive dashboards that turn manual waste management workflows into an organized digital system — front-end interfaces built for accessibility and clear data visualization, so local officials can track schedules, statuses, and community announcements.",
-    surface: "#eef0e3",
+      "A smart waste management and monitoring system that turns manual collection workflows into something officials can actually run a route from — schedules, statuses, reports, and community announcements, with the data drawn as charts and exportable to PDF. Built in Next.js and TypeScript on Supabase, with React Query for the data layer and Recharts for the dashboards; I designed the wireframes and built the front end for accessibility and clear data visualization.",
+    surface: palette.deepViolet,
     accent: palette.olive,
-    soft: palette.cream,
+    soft: palette.void,
     frame: "browser",
+    repo: "https://github.com/helidastar/GARBO-CCRVibe",
   },
   {
     title: "Reflect.ly",
-    category: "Full-Stack Web App",
+    category: "Full-Stack Development · CIT-University",
     year: "2025",
     description:
       "Co-developed a mobile-first digital journaling web app, leading both front-end UI/UX design and back-end integration. Built core features, integrated secure database systems, and ran rigorous QA testing for performance and data privacy.",
-    surface: palette.blush,
-    accent: palette.rose,
-    soft: palette.cream,
+    surface: palette.nebula,
+    accent: palette.petal,
+    soft: palette.void,
     frame: "phone",
   },
   {
     title: "PalengKart",
-    category: "C#/.NET Console Application",
+    category: "C#/.NET Console Application · CIT-University",
     year: "2024",
     description:
       "A standalone digital shopping cart and inventory kiosk tailored for small marketplace vendors — product browsing, cart selection, automated receipt generation, and .txt-based data logging for transaction traceability.",
-    surface: palette.petal,
+    surface: palette.deepViolet,
     accent: palette.rose,
-    soft: palette.blush,
+    soft: palette.void,
     frame: "terminal",
   },
 ];
@@ -74,13 +131,13 @@ const projects = [
 const experience = [
   {
     role: "Software Engineer Intern",
-    place: "Innodata Knowledge Services Inc. Mandaue Branch",
+    place: "Innodata Knowledge Services Inc.",
     period: "2026",
     detail:
       "Helped developed and maintain internal web applications, collaborating with cross-functional teams to implement new features and optimize existing code. Gained hands-on experience in full-stack development, debugging, and version control.",
   },
   {
-    role: "Committee on Finance ",
+    role: "Committee on Finance",
     place: "ICpEP.SE — CIT-U Chapter",
     period: "2024 — 2026",
     detail:
@@ -88,37 +145,11 @@ const experience = [
   },
   {
     role: "Operations Committee — Marketing",
-    place: "Legions Management",
+    place: "Legions Management — Cebu Institute of Technology — University",
     period: "2025 — 2026",
     detail:
       "A leadership program cultivating Technologian servant-leaders through dynamic engagement and experiential learning, supporting institutional events and initiatives.",
   },
-  {
-    role: "ICT Club — Secretary",
-    place: "High School",
-    period: "2017 — 2019",
-    detail:
-      "Managed club correspondence, maintained meeting minutes, and coordinated schedules for technology initiatives. Promoted to Secretary through peer election.",
-  },
-];
-
-const skills = [
-  "UI/UX Design",
-  "Web Design",
-  "Front-End Coding",
-  "Wireframe Creation",
-  "Design Thinking",
-  "Figma",
-  "GitHub",
-  "Canva",
-  "Autodesk Fusion 360",
-  "VS Code",
-  "Cisco Packet Tracer",
-  "Tinkercad",
-  "Microsoft 365",
-  "Project Management Tools",
-  "Problem-Solving",
-  "Leadership",
 ];
 
 function SectionHeader({ index, label }: { index: string; label: string }) {
@@ -134,12 +165,21 @@ function SectionHeader({ index, label }: { index: string; label: string }) {
 export default function Home() {
   return (
     <main id="site" className="flex-1">
-      <FolderIntro />
-
       {/* Nav */}
       <header className="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-ink/10">
         <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-          <a href="#top" className="font-serif text-lg tracking-tight">
+          <a
+            href="#top"
+            className="group flex items-center gap-2.5 font-serif text-lg tracking-tight"
+          >
+            <Image
+              src="/logo-star.png"
+              alt=""
+              width={36}
+              height={34}
+              priority
+              className="logo-star size-9 transition-transform duration-500 group-hover:rotate-12"
+            />
             Charity Ricabo<span className="text-rose">.</span>
           </a>
           <div className="flex items-center gap-5 sm:gap-8 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em]">
@@ -154,7 +194,7 @@ export default function Home() {
             </a>
             <a
               href="#contact"
-              className="hidden sm:inline-block rounded-full bg-ink text-cream px-4 py-2 hover:bg-olive transition-colors"
+              className="hidden sm:inline-block rounded-full bg-rose text-cream px-4 py-2 hover:bg-petal transition-colors"
             >
               Contact
             </a>
@@ -165,71 +205,75 @@ export default function Home() {
       {/* Hero */}
       <section id="top" className="relative overflow-hidden">
         <div
-          className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full blur-3xl opacity-60"
+          className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full blur-3xl opacity-25"
           style={{ background: palette.blush }}
         />
         <div
-          className="pointer-events-none absolute top-40 -left-32 size-80 rounded-full blur-3xl opacity-50"
+          className="pointer-events-none absolute top-40 -left-32 size-80 rounded-full blur-3xl opacity-20"
           style={{ background: palette.petal }}
         />
-        <div className="relative mx-auto max-w-6xl px-6 pt-24 pb-20 md:pt-32 md:pb-28">
-          <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center">
-            <div>
-              <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-                  UI/UX Design · Fullstack Development · Hardware Prototyping
-                </p>
-              </Reveal>
-              <Reveal delay={100}>
-                <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl leading-[1.02] tracking-tight">
-                  Hello, <span className="italic text-rose">I&apos;m</span>
-                  <br />
-                  <span className="hero-name text-ink">Cha!</span>
-                </h1>
-              </Reveal>
-              <Reveal delay={200}>
-                <p className="mt-10 max-w-md text-base md:text-lg leading-relaxed text-ink/70">
-                  Hi! I&apos;m <strong className="text-ink">Charity</strong>, but you can just call me <strong className="text-ink">Cha~</strong>. I&apos;m a Computer Engineering student passionate about software development, and I&apos;m also interested in hardware prototyping. I believe that stepping out of your comfort zone—trying new things little by little—is the best way to grow and improve.
-                </p>
-                <div className="mt-8 flex gap-3">
-                  <a
-                    href="#work"
-                    className="rounded-full bg-ink text-cream px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-olive transition-colors"
-                  >
-                    View work
-                  </a>
-                  <a
-                    href="#contact"
-                    className="rounded-full border border-ink/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:border-rose hover:text-rose transition-colors"
-                  >
-                    Get in touch
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-            <Reveal
-              delay={300}
-              className="justify-self-center md:justify-self-end"
-            >
-              <div className="rotate-2 rounded-3xl bg-cream p-3 ring-1 ring-ink/10 shadow-[0_32px_64px_-32px_rgba(51,40,42,0.45)] transition-transform duration-500 hover:rotate-0">
-                <div className="relative w-60 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden">
-                  <Image
-                    src="/cha.png"
-                    alt="Charity Ricabo among warm night lights"
-                    fill
-                    priority
-                    sizes="(min-width: 768px) 320px, 288px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </Reveal>
-          </div>
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-14 pb-16 md:grid-cols-[1fr_auto] md:gap-16 md:pt-20 md:pb-24">
+          <HeroCard />
+
+          <Reveal delay={340} className="justify-self-center md:justify-self-end">
+            <ProfileCard />
+          </Reveal>
         </div>
       </section>
 
+      {/* About card — overlaps the hero like the reference layout */}
+      <section id="about" className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <div className="rounded-3xl border border-ink/12 bg-void/70 p-8 md:p-12 backdrop-blur-md shadow-[0_40px_80px_-40px_rgba(255,94,168,0.5)]">
+            <div className="grid gap-10 md:grid-cols-[1.1fr_auto_1.4fr] md:gap-12">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-olive">
+                  About me
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-ink/75">
+                  A 3rd-year Computer Engineering student with a foundation in
+                  hardware-software integration, bringing strong problem-solving
+                  and communication skills to technical teams. I&apos;m still
+                  learning, and actively looking for a tech internship where I
+                  can build intuitive web solutions and pick up new frameworks
+                  fast.
+                </p>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="hidden md:block w-px bg-ink/12"
+              />
+
+              <dl className="grid grid-cols-3 gap-4 sm:gap-6">
+                {stats.map((s) => (
+                  <div key={s.label} className="text-center">
+                    <span
+                      aria-hidden="true"
+                      className="mx-auto grid size-12 place-items-center rounded-2xl bg-rose/15 text-xl text-rose ring-1 ring-rose/25"
+                    >
+                      {s.icon === "star" ? (
+                        <Star size={22} className="logo-star" />
+                      ) : (
+                        s.icon
+                      )}
+                    </span>
+                    <dd className="mt-4 font-serif text-2xl md:text-3xl tracking-tight">
+                      {s.value}
+                    </dd>
+                    <dt className="mt-1 text-[10px] font-bold uppercase leading-snug tracking-[0.18em] text-ink/50">
+                      {s.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* Services marquee */}
-      <div className="bg-olive text-cream overflow-hidden py-4 -rotate-1 my-2">
+      <div className="bg-gradient-to-r from-rose via-petal to-olive text-cream overflow-hidden py-4 -rotate-1 my-2 shadow-[0_0_50px_-10px_rgba(255,94,168,0.6)]">
         <div className="marquee-track flex w-max whitespace-nowrap">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0">
@@ -238,7 +282,7 @@ export default function Home() {
                   key={`${copy}-${s}`}
                   className="mx-6 text-sm font-semibold uppercase tracking-[0.25em] flex items-center gap-12"
                 >
-                  {s} <span className="text-blush">✦</span>
+                  {s} <Star size={14} className="logo-star" />
                 </span>
               ))}
             </div>
@@ -246,54 +290,36 @@ export default function Home() {
         </div>
       </div>
 
-      {/* About */}
-      <section id="about" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <SectionHeader index="01" label="About me" />
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20">
+      {/* Statement + quote */}
+      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <div className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <Reveal>
             <h3 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight">
-              Grounded engineering,{" "}
-              <span className="italic text-rose">elegant</span> execution.
+              Computer Engineering —{" "}
+              <span className="italic text-rose">software development</span> and{" "}
+              <span className="italic text-olive">hardware integration</span>.
             </h3>
           </Reveal>
           <Reveal delay={120}>
-            <div className="space-y-5 text-ink/75 leading-relaxed">
-              <p>
-                I&apos;m a versatile 3rd-year Computer Engineering student
-                combining a solid foundation in hardware-software integration
-                with a passion for fullstack development and UI/UX design.
-                Experienced in IT support and customer service, I bring strong
-                problem-solving and communication skills to technical teams.
-              </p>
-              <p>
-                I&apos;m actively seeking a tech internship where I can build
-                intuitive web solutions, adapt to new frameworks quickly, and
-                contribute to impactful development projects.
-              </p>
-              <dl className="grid grid-cols-2 gap-6 pt-4">
-                <div>
-                  <dt className="text-xs font-bold uppercase tracking-[0.25em] text-olive">
-                    Based in
-                  </dt>
-                  <dd className="mt-1 font-serif text-lg">Cebu, Philippines</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-bold uppercase tracking-[0.25em] text-olive">
-                    Currently
-                  </dt>
-                  <dd className="mt-1 font-serif text-lg">
-                    3rd-year Computer Engineering Student 
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <figure className="rounded-3xl border border-ink/12 bg-void/60 p-8 backdrop-blur-sm">
+              <span aria-hidden="true" className="font-serif text-4xl text-rose">
+                &ldquo;
+              </span>
+              <blockquote className="mt-2 font-serif text-lg italic leading-relaxed text-ink/85">
+                Stepping out of your comfort zone — trying new things little by
+                little — is the best way to grow.
+              </blockquote>
+              <figcaption className="mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-olive">
+                — How I work
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>
 
       {/* Work */}
       <section id="work" className="mx-auto max-w-6xl px-6 pb-24 md:pb-32">
-        <SectionHeader index="02" label="Selected work" />
+        <SectionHeader index="01" label="Featured work" />
         <div className="grid gap-8 md:grid-cols-2">
           {projects.map((p, i) => (
             <Reveal
@@ -306,32 +332,72 @@ export default function Home() {
               }
             >
               <article
-                className="group h-full rounded-2xl p-6 md:p-8 ring-1 ring-ink/10 transition-shadow duration-500 hover:shadow-[0_32px_64px_-32px_rgba(51,40,42,0.35)]"
+                className="group h-full rounded-2xl border border-ink/15 p-6 md:p-8 shadow-[0_2px_0_0_rgba(242,233,251,0.06)_inset] transition-all duration-500 hover:border-rose/40 hover:shadow-[0_32px_64px_-24px_rgba(255,94,168,0.45)]"
                 style={{ background: p.surface }}
               >
                 <div className="pt-4 pb-10 px-2 md:px-6 mx-auto max-w-xl">
-                  {p.frame === "phone" ? (
+                  {p.image ? (
+                    <ScreenshotFrame
+                      src={p.image}
+                      alt={`${p.title} interface`}
+                    />
+                  ) : p.frame === "phone" ? (
                     <PhoneFrame accent={p.accent} soft={p.soft} />
+
                   ) : p.frame === "terminal" ? (
                     <TerminalFrame accent={p.accent} soft={p.soft} />
                   ) : (
                     <BrowserFrame accent={p.accent} soft={p.soft} />
                   )}
                 </div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-2xl md:text-3xl tracking-tight">
-                    {p.title}
-                  </h3>
+                <div className="flex items-center justify-between gap-4">
+                  <span
+                    className="rounded-full px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em]"
+                    style={{
+                      color: p.accent,
+                      background: `${p.accent}1f`,
+                      boxShadow: `inset 0 0 0 1px ${p.accent}40`,
+                    }}
+                  >
+                    {p.category.split("·")[0].trim()}
+                  </span>
                   <span className="font-serif text-sm text-ink/50">
                     {p.year}
                   </span>
                 </div>
-                <p className="mt-1 text-xs font-bold uppercase tracking-[0.25em] text-ink/60">
-                  {p.category}
+                <h3 className="mt-4 font-serif text-2xl md:text-3xl tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45">
+                  {p.category.split("·").slice(1).join("·").trim() ||
+                    "Personal project"}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-ink/70">
                   {p.description}
                 </p>
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  {p.repo ? (
+                    <a
+                      href={p.repo}
+                      className="rounded-full border border-ink/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/80 transition-colors hover:border-rose hover:text-rose"
+                    >
+                      GitHub repository
+                    </a>
+                  ) : null}
+                  {p.demo ? (
+                    <a
+                      href={p.demo}
+                      className="rounded-full bg-rose/15 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-rose ring-1 ring-rose/30 transition-colors hover:bg-rose/25"
+                    >
+                      Live demo
+                    </a>
+                  ) : null}
+                  {!p.repo && !p.demo ? (
+                    <p className="text-[11px] text-ink/50">
+                      {p.linksNote ?? "Links coming soon"}
+                    </p>
+                  ) : null}
+                </div>
               </article>
             </Reveal>
           ))}
@@ -339,14 +405,14 @@ export default function Home() {
       </section>
 
       {/* Resume */}
-      <section id="resume" className="bg-ink text-cream">
+      <section id="resume" className="bg-void/80 text-ink ring-1 ring-inset ring-ink/10">
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
           <div className="flex items-center gap-4 mb-10 md:mb-14">
-            <span className="font-serif text-rose text-lg">03</span>
+            <span className="font-serif text-rose text-lg">02</span>
             <h2 className="text-xs font-bold uppercase tracking-[0.3em]">
               Resume
             </h2>
-            <span className="h-px flex-1 bg-cream/20" />
+            <span className="h-px flex-1 bg-ink/20" />
           </div>
           <div className="grid md:grid-cols-5 gap-12 md:gap-16">
             <div className="md:col-span-3">
@@ -365,8 +431,8 @@ export default function Home() {
                       <h4 className="mt-2 font-serif text-xl md:text-2xl">
                         {e.role}
                       </h4>
-                      <p className="text-sm text-cream/60">{e.place}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-cream/75 max-w-lg">
+                      <p className="text-sm text-ink/55">{e.place}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/70 max-w-lg">
                         {e.detail}
                       </p>
                     </li>
@@ -377,19 +443,6 @@ export default function Home() {
             <div className="md:col-span-2">
               <Reveal delay={150}>
                 <h3 className="font-serif text-3xl md:text-4xl tracking-tight mb-10">
-                  Skills
-                </h3>
-                <ul className="flex flex-wrap gap-2.5">
-                  {skills.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full border border-cream/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] hover:border-rose hover:text-rose transition-colors"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="font-serif text-3xl md:text-4xl tracking-tight mt-14 mb-6">
                   Education
                 </h3>
                 <div className="space-y-8">
@@ -400,11 +453,11 @@ export default function Home() {
                     <h4 className="mt-2 font-serif text-xl">
                       B.S. Computer Engineering
                     </h4>
-                    <p className="text-sm text-cream/60">
+                    <p className="text-sm text-ink/55">
                       Cebu Institute of Technology — University
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-cream/75">
-                      City of Naga Scholar, Honor Roll Student Awardee for Academic Excellence 
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70">
+                      City of Naga Scholar 
                     </p>
                   </div>
                   <div className="border-l-2 border-olive pl-6">
@@ -412,12 +465,13 @@ export default function Home() {
                       2021 — 2023
                     </p>
                     <h4 className="mt-2 font-serif text-xl">
-                      Senior High School
+                      Senior High School — STEM
                     </h4>
-                    <p className="text-sm text-cream/60">
+                    <p className="text-sm text-ink/55">
                       Naga National High School
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-cream/75">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70">
+                      Science, Technology, Engineering and Mathematics strand ·
                       Academic Excellence Awardee with
                       High Honors
                     </p>
@@ -426,50 +480,117 @@ export default function Home() {
               </Reveal>
             </div>
           </div>
+
+          <div className="mt-20 md:mt-28 border-t border-ink/15 pt-16">
+            <SkillMap />
+          </div>
         </div>
       </section>
 
       {/* Contact / footer */}
-      <footer id="contact" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <footer id="contact" className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-20">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.35em] text-olive mb-6">
-            04 · Contact
-          </p>
-          <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.05] tracking-tight max-w-3xl">
-            Let&apos;s build something{" "}
-            <span className="italic text-rose">intuitive</span> together.
-          </h2>
-          <p className="mt-6 max-w-md text-ink/70 leading-relaxed">
-            Always open to collaborations and new opportunities — if
-            you&apos;re building something and need a designer who codes,
-            I&apos;d love to hear from you.
-          </p>
-          <a
-            href="mailto:chrdy.4u@gmail.com"
-            className="mt-10 inline-block rounded-full bg-ink text-cream px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-rose transition-colors"
-          >
-            chrdy.4u@gmail.com
-          </a>
-        </Reveal>
-        <div className="mt-20 pt-8 border-t border-ink/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink/50">
-          <p>
-            © {new Date().getFullYear()} Charity Ricabo. All rights reserved.
-          </p>
-          <div className="flex gap-6 font-semibold uppercase tracking-[0.2em]">
-            <a
-              href="https://github.com/helidastar"
-              className="hover:text-rose transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="mailto:chrdy.4u@gmail.com"
-              className="hover:text-rose transition-colors"
-            >
-              Email
-            </a>
+          <div className="relative overflow-hidden rounded-[2rem] border border-ink/12 bg-gradient-to-br from-[#2a1046] via-[#1a0d33] to-[#12082a] px-8 py-14 md:px-14 md:py-16 shadow-[0_40px_90px_-40px_rgba(255,94,168,0.6)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-24 size-80 rounded-full bg-rose/25 blur-3xl"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-olive/20 blur-3xl"
+            />
+
+            <div className="relative grid gap-12 md:grid-cols-[1.3fr_1fr_auto] md:items-center">
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight">
+                Let&apos;s create
+                <br />
+                something{" "}
+                <span className="italic text-rose">beautiful</span>
+                <Star size={22} className="logo-star ml-3 align-super" />
+              </h2>
+
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-ink/50">
+                  Get in touch
+                </p>
+                <ul className="mt-5 space-y-3 text-sm text-ink/80">
+                  <li className="flex items-center gap-3">
+                    <span aria-hidden="true" className="text-rose">
+                      ✉
+                    </span>
+                    <CopyEmail className="text-left transition-colors hover:text-rose" />
+                    <a
+                      href="mailto:chrdy.4u@gmail.com"
+                      className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/50 transition-colors hover:text-rose"
+                    >
+                      Mail
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/helidastar"
+                      className="flex items-center gap-3 hover:text-rose transition-colors"
+                    >
+                      <span aria-hidden="true" className="text-rose">
+                        ⌥
+                      </span>
+                      github.com/helidastar
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span aria-hidden="true" className="text-rose">
+                      ◎
+                    </span>
+                    Cebu, Philippines
+                  </li>
+                </ul>
+              </div>
+
+              {/* Circular monogram badge */}
+              <div className="relative size-32 shrink-0 justify-self-start md:justify-self-end">
+                <svg
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  className="absolute inset-0 size-full text-ink/45 badge-spin"
+                >
+                  <defs>
+                    <path
+                      id="badge-ring"
+                      d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0"
+                      fill="none"
+                    />
+                  </defs>
+                  <text className="fill-current text-[8.5px] uppercase tracking-[0.3em]">
+                    <textPath href="#badge-ring" startOffset="0%">
+                      Open to internships · Open to internships ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="absolute inset-0 grid place-items-center font-serif text-3xl tracking-tight text-ink">
+                  CR
+                </span>
+              </div>
+            </div>
+
+            <div className="relative mt-12 flex flex-col gap-4 border-t border-ink/12 pt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45 sm:flex-row sm:items-center sm:justify-between">
+              <p>© {new Date().getFullYear()} Charity Ricabo</p>
+              <div className="flex gap-6">
+                <a
+                  href="https://github.com/helidastar"
+                  className="hover:text-rose transition-colors"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="mailto:chrdy.4u@gmail.com"
+                  className="hover:text-rose transition-colors"
+                >
+                  Email
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </footer>
     </main>
   );
