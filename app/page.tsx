@@ -5,38 +5,14 @@ import SkillMap from "./components/SkillMap";
 import Star from "./components/Star";
 import CopyEmail from "./components/CopyEmail";
 import HeroCard from "./components/HeroCard";
+import { palette, projects } from "./data/projects";
+import Link from "next/link";
 import {
   BrowserFrame,
   PhoneFrame,
   ScreenshotFrame,
   TerminalFrame,
 } from "./components/Mockups";
-
-type Project = {
-  title: string;
-  category: string;
-  year: string;
-  description: string;
-  surface: string;
-  accent: string;
-  soft: string;
-  frame: string;
-  image?: string;
-  repo?: string;
-  demo?: string;
-  /* Why a card has no links — shown in place of the buttons. */
-  linksNote?: string;
-};
-
-const palette = {
-  void: "#0d0720",
-  nebula: "#150c2c",
-  deepViolet: "#12082a",
-  blush: "#ffb3d9",
-  petal: "#c56ce0",
-  rose: "#ff5ea8",
-  olive: "#a98bff",
-};
 
 const stats = [
   { value: "6", label: "Projects Built", icon: "star" },
@@ -51,81 +27,6 @@ const services = [
   "Wireframing",
   "Design Thinking",
   "Hardware-Software Integration",
-];
-
-const projects: Project[] = [
-  {
-    title: "RFI Response Agent",
-    category: "Front-End Development · Innodata Knowledge Services Inc.",
-    year: "2026",
-    description:
-      "Turns a manual RFI workbook — hundreds of questions answered by hand — into a single upload. Approved Q&A files build a knowledge base; a draft workbook comes back filled in, with every answer drafted from the closest past responses via Azure OpenAI. What took a team days of copy-paste now runs in one pass, with reviewers editing instead of writing from scratch. I led the front end in Next.js and Tailwind — knowledge base, extraction, and dashboard screens — plus the API routes for upload, processing, and export.",
-    surface: palette.nebula,
-    accent: palette.rose,
-    soft: palette.void,
-    frame: "browser",
-    image: "/rfi-app.png",
-    linksNote: "Internal build — source and demo are private",
-  },
-  {
-    title: "LIT Matrix",
-    category: "Full-Stack Development · Innodata Knowledge Services Inc.",
-    year: "2026",
-    description:
-      "A five-module internal platform for a legal business unit — AI search, resource utilization, a media repository, a document assistant, and the Skills Matrix. I owned the Skills Matrix: one searchable place to see who knows what across every team, in both a matrix grid and a network view, with tier filters, per-employee detail modals, and roll-up stats that replace chasing people over email. Full stack — Next.js and Tailwind on the client, Express, Prisma, and PostgreSQL behind it.",
-    surface: palette.deepViolet,
-    accent: palette.olive,
-    soft: palette.void,
-    frame: "browser",
-    image: "/lit-app.png",
-    linksNote: "Internal build — source and demo are private",
-  },
-  {
-    title: "MySpace Café",
-    category: "Full-Stack Development · Personal Project",
-    year: "2026",
-    description:
-      "A café kiosk and its back room in one app. Customers browse the menu and order; behind the counter every item is tracked by SKU with stock on hand, ingredient cost against menu price, low-stock and price-threshold alerts, and popularity drawn as sparklines. Built with React 19 and TypeScript on Vite, Tailwind, and an Express server, with Google Gemini answering questions about the menu and the Web Audio API giving the kiosk its sounds.",
-    surface: palette.nebula,
-    accent: palette.petal,
-    soft: palette.void,
-    frame: "browser",
-    repo: "https://github.com/helidastar/MySpace",
-  },
-  {
-    title: "GARBO",
-    category: "Full-Stack Development · CIT-University",
-    year: "2026",
-    description:
-      "A smart waste management and monitoring system that turns manual collection workflows into something officials can actually run a route from — schedules, statuses, reports, and community announcements, with the data drawn as charts and exportable to PDF. Built in Next.js and TypeScript on Supabase, with React Query for the data layer and Recharts for the dashboards; I designed the wireframes and built the front end for accessibility and clear data visualization.",
-    surface: palette.deepViolet,
-    accent: palette.olive,
-    soft: palette.void,
-    frame: "browser",
-    repo: "https://github.com/helidastar/GARBO-CCRVibe",
-  },
-  {
-    title: "Reflect.ly",
-    category: "Full-Stack Development · CIT-University",
-    year: "2025",
-    description:
-      "Co-developed a mobile-first digital journaling web app, leading both front-end UI/UX design and back-end integration. Built core features, integrated secure database systems, and ran rigorous QA testing for performance and data privacy.",
-    surface: palette.nebula,
-    accent: palette.petal,
-    soft: palette.void,
-    frame: "phone",
-  },
-  {
-    title: "PalengKart",
-    category: "C#/.NET Console Application · CIT-University",
-    year: "2024",
-    description:
-      "A standalone digital shopping cart and inventory kiosk tailored for small marketplace vendors — product browsing, cart selection, automated receipt generation, and .txt-based data logging for transaction traceability.",
-    surface: palette.deepViolet,
-    accent: palette.rose,
-    soft: palette.void,
-    frame: "terminal",
-  },
 ];
 
 const experience = [
@@ -376,6 +277,14 @@ export default function Home() {
                   {p.description}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  {p.detail ? (
+                    <Link
+                      href={`/work/${p.slug}`}
+                      className="rounded-full bg-rose px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-petal"
+                    >
+                      Read the case study
+                    </Link>
+                  ) : null}
                   {p.repo ? (
                     <a
                       href={p.repo}
@@ -392,7 +301,7 @@ export default function Home() {
                       Live demo
                     </a>
                   ) : null}
-                  {!p.repo && !p.demo ? (
+                  {!p.repo && !p.demo && !p.detail ? (
                     <p className="text-[11px] text-ink/50">
                       {p.linksNote ?? "Links coming soon"}
                     </p>

@@ -6,13 +6,17 @@ import Star from "./Star";
 
 export default function ProfileCard() {
   return (
-    <div className="relative w-56 sm:w-72 md:w-[19rem]">
+    <div className="group relative w-56 sm:w-72 md:w-[19rem]">
+      {/* Same graph paper as the hero text, sized to the portrait. */}
+      <span aria-hidden="true" className="grid-paper grid-paper-photo" />
+
       <Star
         size={26}
         className="logo-star pointer-events-none absolute -left-4 top-8 z-10 md:-left-6"
       />
 
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-3xl bg-gradient-to-b from-nebula via-void to-void ring-1 ring-ink/15 shadow-[0_40px_80px_-30px_rgba(255,94,168,0.5)]">
+      {/* Tilted like a photo set down on the paper; straightens on hover. */}
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-3xl bg-gradient-to-b from-nebula via-void to-void ring-1 ring-ink/15 shadow-[0_40px_80px_-30px_rgba(255,94,168,0.5)] rotate-[-3deg] transition-transform duration-700 ease-out group-hover:rotate-0 motion-reduce:transition-none motion-reduce:rotate-0">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(255,94,168,0.28),transparent_60%),radial-gradient(100%_70%_at_20%_100%,rgba(169,139,255,0.24),transparent_65%)]"

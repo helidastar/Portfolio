@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import Star from "./Star";
+import TypeLoop from "./TypeLoop";
 
 /* The hero column is a single card that turns over in place: the intro on the
    front, a grid of basic info on the back. No overlay — the page keeps its
@@ -22,7 +23,7 @@ const info: { label: string; value: string | null }[] = [
   { label: "Course & year", value: "4th year, BS Computer Engineering" },
   { label: "School", value: "Cebu Institute of Technology — University" },
   { label: "Languages", value: "English, Filipino, Cebuano" },
-  { label: "Interests", value: "Painting, Reading, Cats" },
+  { label: "Interests", value: "Painting, Reading, Cats, Photography" },
   { label: "Email", value: "chrdy.4u@gmail.com" },
 ];
 /* ────────────────────────────────────────────────────────────────────── */
@@ -43,15 +44,13 @@ export default function HeroCard() {
             <Reveal>
               <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/75">
                 <span aria-hidden="true" className="h-px w-8 bg-rose" />
-                Computer Engineering · Student Developer
+                Student Developer & Aspiring Engineer
               </p>
             </Reveal>
 
             <Reveal delay={80}>
               <h1 className="mt-7 font-serif text-[2.125rem] leading-[1.05] tracking-[-0.02em] sm:text-5xl md:text-6xl">
-                Hardware that
-                <br />
-                talks <span className="text-rose">back</span>
+                <TypeLoop />
               </h1>
             </Reveal>
 
@@ -73,7 +72,7 @@ export default function HeroCard() {
                   About me
                 </button>
                 <p className="text-xs text-ink/65">
-                  6 projects · 2 shipped in an internship
+                  Click the button to see my basic info on the back of this card.
                 </p>
               </div>
             </Reveal>
