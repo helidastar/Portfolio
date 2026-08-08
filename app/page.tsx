@@ -40,8 +40,8 @@ const palette = {
 
 const stats = [
   { value: "6", label: "Projects Built", icon: "star" },
-  { value: "3rd", label: "Year CpE", icon: "◈" },
-  { value: "2", label: "Shipped in Internship", icon: "❁" },
+  { value: "4th", label: "Year CpE", icon: "star" },
+  { value: "2", label: "Shipped in Internship", icon: "star" },
 ];
 
 const services = [
@@ -231,7 +231,7 @@ export default function Home() {
                   About me
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-ink/75">
-                  A 3rd-year Computer Engineering student with a foundation in
+                  A 4th-year Computer Engineering student with a foundation in
                   hardware-software integration, bringing strong problem-solving
                   and communication skills to technical teams. I&apos;m still
                   learning, and actively looking for a tech internship where I

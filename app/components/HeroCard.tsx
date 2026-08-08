@@ -13,16 +13,16 @@ import Star from "./Star";
    a muted dash instead of filler text, so nothing reads as unfinished if you
    leave one out. Add or remove rows freely — the grid adjusts. */
 const info: { label: string; value: string | null }[] = [
-  { label: "Full name", value: "Charity Ricabo" },
-  { label: "Goes by", value: "Cha" },
-  { label: "Gender", value: null },
-  { label: "Date of birth", value: null },
-  { label: "MBTI", value: null },
-  { label: "Address", value: "Cebu, Philippines" },
-  { label: "Course & year", value: "3rd year, BS Computer Engineering" },
+  { label: "Full name", value: "Charity Tiongson Ricabo" },
+  { label: "Goes by", value: "ChaCha, Chet, Chai, Rye" },
+  { label: "Gender", value: "Female" },
+  { label: "Date of birth", value: "June 18, 2005" },
+  { label: "MBTI", value: "INFJ-T (Advocate)" },
+  { label: "Address", value: "City of Naga, Cebu, Philippines" },
+  { label: "Course & year", value: "4th year, BS Computer Engineering" },
   { label: "School", value: "Cebu Institute of Technology — University" },
-  { label: "Languages", value: null },
-  { label: "Interests", value: null },
+  { label: "Languages", value: "English, Filipino, Cebuano" },
+  { label: "Interests", value: "Painting, Reading, Cats" },
   { label: "Email", value: "chrdy.4u@gmail.com" },
 ];
 /* ────────────────────────────────────────────────────────────────────── */
@@ -43,7 +43,7 @@ export default function HeroCard() {
             <Reveal>
               <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/75">
                 <span aria-hidden="true" className="h-px w-8 bg-rose" />
-                Computer Engineering · UI/UX · Fullstack
+                Computer Engineering · Student Developer
               </p>
             </Reveal>
 
@@ -57,9 +57,9 @@ export default function HeroCard() {
 
             <Reveal delay={140}>
               <p className="mt-7 max-w-[34ch] text-base leading-relaxed text-ink/80">
-                I build web apps end to end — Next.js on the front, Express and
-                Postgres behind it — and the occasional Arduino board that has
-                to agree with all of it.
+                I’m a Computer Engineering student who builds web apps 
+                and also works on Arduino projects for school and 
+                personal interest.
               </p>
             </Reveal>
 
