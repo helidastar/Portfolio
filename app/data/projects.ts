@@ -134,6 +134,34 @@ export const projects: Project[] = [
     soft: palette.void,
     frame: "browser",
     repo: "https://github.com/helidastar/MySpace",
+    detail: {
+      summary:
+        "A café kiosk customers order from, and the pantry ledger behind the counter that keeps up with them.",
+      problem: [
+        "A small café runs two systems that never talk: whatever the customer orders from, and whatever the owner uses to work out what is running out. The till knows a matcha latte was sold; the stock sheet does not.",
+        "So the pantry gets counted by hand at closing, and the first sign that something has run out is a customer asking for it.",
+      ],
+      role: [
+        "I built both halves as one app. The kiosk side is the menu customers browse and order from, with a checkout flow and order statuses; every item carries a short code and an SKU that can be looked up by scan.",
+        "The counter side tracks each product's stock on hand, its ingredient cost against its menu price, and alert rules — either a low-stock threshold or a price threshold — that fire into an alert log. Popularity and price history are drawn as sparklines so a slow week is visible before it becomes a bad month.",
+        "The Express server exposes it all as a small REST API — menu products, trends, alerts, SKU lookup, kiosk orders and checkout — plus a Gemini-backed advisor endpoint for questions about the menu. The Web Audio API generates the kiosk's confirmation sounds directly, so there are no audio files to ship.",
+      ],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Express",
+        "Google Gemini",
+        "Web Audio API",
+      ],
+      facts: [
+        { label: "Role", value: "Solo, full stack" },
+        { label: "Type", value: "Personal project" },
+        { label: "Surface", value: "Customer kiosk + owner dashboard" },
+        { label: "Year", value: "2026" },
+      ],
+    },
   },
   {
     slug: "garbo",
@@ -147,6 +175,33 @@ export const projects: Project[] = [
     soft: palette.void,
     frame: "browser",
     repo: "https://github.com/helidastar/GARBO-CCRVibe",
+    detail: {
+      summary:
+        "A smart waste management system for local officials — schedules, incidents, fleet, and reports in one dashboard.",
+      problem: [
+        "Waste collection in a local government unit runs on paper routes and phone calls. Nobody can see, at once, which barangays were collected today, which truck is where, or which complaint from last week is still open.",
+        "The information exists — it is just scattered across whoever happens to be holding it, which makes reporting a reconstruction exercise rather than a lookup.",
+      ],
+      role: [
+        "A five-person CIT-U team project. I designed the wireframes and built front-end interfaces, working for accessibility and clear data visualization so the dashboards stay readable to someone who is not a daily computer user.",
+        "The system covers a home dashboard, collection schedules, an incident logbook, alerts, fleet tracking, community announcements, and a reports view that charts the data and exports it to PDF. It sits on Supabase, with a service layer per domain and React Query holding the client cache.",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "React Query",
+        "Recharts",
+        "Tailwind CSS",
+      ],
+      facts: [
+        { label: "Role", value: "Wireframes and front end" },
+        { label: "Team", value: "5 contributors" },
+        { label: "Where", value: "CIT-University" },
+        { label: "Year", value: "2026" },
+      ],
+    },
   },
   {
     slug: "reflectly",
@@ -163,14 +218,43 @@ export const projects: Project[] = [
   {
     slug: "palengkart",
     title: "PalengKart",
-    category: "C#/.NET Console Application · CIT-University",
-    year: "2024",
+    category: "Full-Stack Development · Personal Project",
+    year: "2026",
     description:
-      "A standalone digital shopping cart and inventory kiosk tailored for small marketplace vendors — product browsing, cart selection, automated receipt generation, and .txt-based data logging for transaction traceability.",
+      "A web-based inventory ledger for sari-sari stores and palengke stalls. Started as a C#/.NET console kiosk for a CIT-U course, then rebuilt as a Next.js app: a product catalogue with search and category filters, a dashboard showing inventory value and low-stock alerts, and a sales report over any date range. Stock is never stored as a counter — every sale, delivery, and correction is logged, and the total is computed from that history. Runs on Prisma and SQLite, deployed to a single Linux box behind Caddy.",
     surface: palette.deepViolet,
     accent: palette.rose,
     soft: palette.void,
-    frame: "terminal",
+    frame: "browser",
+    repo: "https://github.com/helidastar/palengKart",
+    detail: {
+      summary:
+        "An inventory ledger for a sari-sari store — where the stock count is derived from history, not typed in.",
+      problem: [
+        "A sari-sari or palengke stall runs on a notebook. Stock is a number someone wrote down, and once it drifts from reality there is no way to find out where it went wrong — only to recount everything and write a new number.",
+        "It began as a C#/.NET console kiosk for a CIT-U course: browse products, build a cart, print a receipt, log the transaction to a text file. That proved the idea but could only ever run on the one machine it was installed on.",
+      ],
+      role: [
+        "I rebuilt it as a web app so it could run on the phone behind the counter. There is a dashboard with inventory value, low-stock alerts, and recent activity; a product catalogue with search and category filters; and a sales report covering units and revenue over any date range you pick.",
+        "The decision I care about most: stock is never a stored counter. Every change — a sale, a delivery, a correction — is written as a stock movement, and the current total is computed from that history. A wrong number is now a traceable event rather than a mystery. Searches that return nothing are logged too, so the owner can see what customers ask for that the shelf does not carry.",
+        "I deployed it myself: a Docker image on one small Linux box with Caddy in front holding the certificate. Serverless was the wrong shape — the shop's data is a SQLite file on disk, and a fresh filesystem per request would lose it.",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "SQLite",
+        "Tailwind CSS",
+        "Docker",
+        "Caddy",
+      ],
+      facts: [
+        { label: "Role", value: "Solo, full stack and deploy" },
+        { label: "Started as", value: "C#/.NET console app, CIT-U" },
+        { label: "Runs on", value: "One Linux box behind Caddy" },
+        { label: "Year", value: "2024 — 2026" },
+      ],
+    },
   },
 ];
 

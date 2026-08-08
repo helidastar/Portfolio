@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Great_Vibes, Manrope } from "next/font/google";
 import "./globals.css";
 import Constellations from "./components/Constellations";
+import Nav from "./components/Nav";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -41,6 +42,7 @@ export default function RootLayout({
         <div className="stars-far" aria-hidden="true" />
         <div className="stars" aria-hidden="true" />
         <Constellations />
+        <Nav />
         {children}
       </body>
     </html>

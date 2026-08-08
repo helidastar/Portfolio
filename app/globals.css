@@ -216,6 +216,31 @@ body {
   }
 }
 
+/* The current section gets a short rule under it, drawn from the centre so it
+   grows into place rather than sliding in from one side. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.45rem;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--color-rose);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.nav-link.is-current::after {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after {
+    transition: none;
+  }
+}
+
 /* Typing caret for the looping headline. Sized in em so it tracks the
    heading's own font size at every breakpoint. */
 .type-caret {

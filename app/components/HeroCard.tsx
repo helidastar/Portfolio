@@ -56,8 +56,8 @@ export default function HeroCard() {
 
             <Reveal delay={140}>
               <p className="mt-7 max-w-[34ch] text-base leading-relaxed text-ink/80">
-                I’m a Computer Engineering student who builds web apps 
-                and also works on Arduino projects for school and 
+                Hello! My Name is Cha, I’m a Computer Engineering student who 
+                builds web apps and also works on Arduino projects for school and 
                 personal interest.
               </p>
             </Reveal>

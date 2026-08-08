@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ProfileCard from "./components/ProfileCard";
 import Reveal from "./components/Reveal";
 import SkillMap from "./components/SkillMap";
@@ -66,43 +65,6 @@ function SectionHeader({ index, label }: { index: string; label: string }) {
 export default function Home() {
   return (
     <main id="site" className="flex-1">
-      {/* Nav */}
-      <header className="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-ink/10">
-        <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-          <a
-            href="#top"
-            className="group flex items-center gap-2.5 font-serif text-lg tracking-tight"
-          >
-            <Image
-              src="/logo-star.png"
-              alt=""
-              width={36}
-              height={34}
-              priority
-              className="logo-star size-9 transition-transform duration-500 group-hover:rotate-12"
-            />
-            Charity Ricabo<span className="text-rose">.</span>
-          </a>
-          <div className="flex items-center gap-5 sm:gap-8 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em]">
-            <a href="#about" className="hover:text-rose transition-colors">
-              About
-            </a>
-            <a href="#work" className="hover:text-rose transition-colors">
-              Work
-            </a>
-            <a href="#resume" className="hover:text-rose transition-colors">
-              Resume
-            </a>
-            <a
-              href="#contact"
-              className="hidden sm:inline-block rounded-full bg-rose text-cream px-4 py-2 hover:bg-petal transition-colors"
-            >
-              Contact
-            </a>
-          </div>
-        </nav>
-      </header>
-
       {/* Hero */}
       <section id="top" className="relative overflow-hidden">
         <div
