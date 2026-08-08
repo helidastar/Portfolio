@@ -21,9 +21,9 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Charity Ricabo — UI/UX Design & Front-End Development",
+  title: "Charity Ricabo",
   description:
-    "Portfolio of Charity Ricabo: Computer Engineering student crafting intuitive UI/UX and front-end web experiences. Open to tech internships.",
+    "Portfolio of Charity Ricabo: Computer Engineering student at Cebu Institute of Technology — University, showcasing projects, skills, and achievements in software development and engineering.",
 };
 
 export default function RootLayout({
